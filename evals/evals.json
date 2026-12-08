@@ -1,0 +1,54 @@
+{
+  "skill_name": "otto-diagram-studio",
+  "evals": [
+    {
+      "id": 1,
+      "name": "static-architecture-svg-with-lint",
+      "prompt": "帮我画一张微服务边缘网关到业务服务的架构图（Reader -> Edge CDN -> API Gateway -> Auth / Billing），要求静态优先、浅色单焦点配色，输出独立 HTML 并做无障碍与静态自检。",
+      "expected_output": "按 52 图型选型选用 Architecture 架构图并从标准模板起步，保留 1 处 accent 焦点节点，SVG 具备 role=img、title、desc、aria-labelledby 与合法 viewBox，无 JS 时完整可读，且通过 scripts/lint_diagram.py 检查。",
+      "files": [],
+      "expectations": [
+        "正确识别为静态图谱生成模式并选择 Architecture 图型",
+        "输出单文件 HTML/SVG，整图聚焦 1–2 个 accent 节点且标签清晰无重叠",
+        "SVG 满足 role=img、首子元素 title、非空 desc、匹配 aria-labelledby 与正尺寸 viewBox",
+        "运行 scripts/lint_diagram.py 返回退出码 0 并如实报告结果"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "wcag-theme-palette-profile-export",
+      "prompt": "帮我从 16 套皮肤和 8 套数据色板里配一套暗色低疲劳的技术架构配色方案，验证所有序列色与背景对比度达标，并给出可直接保存的 Client Profile Markdown。",
+      "expected_output": "进入配色与 Profile 校准模式，运行 scripts/verify_contrast.py 验证选定暗色皮肤与数据色板全部清除 WCAG >= 4.5:1 门槛，输出含 diagram-design-profile 注释头与完整 Style Guide 令牌表的 Markdown，且未擅自覆盖用户家目录文件。",
+      "files": [],
+      "expectations": [
+        "调用 scripts/verify_contrast.py 验证主文字、弱文字、accent 与多序列色对比度",
+        "输出的 Profile Markdown 包含规范元数据头与完整亮暗双套语义角色表",
+        "在未获授权前不静默写入或覆盖用户家目录中的配置文件"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "interactive-motion-card-showcase",
+      "prompt": "做一个离线网页展示页，把 3 张系统指标解读卡片做成可垂直拖拽的 3D 梯形透视上滑切换效果，底部带一条可切换虚线/实线和双向流动的架构连线，并兼容 prefers-reduced-motion。",
+      "expected_output": "进入交互图卡与组件工坊模式，明确区分交互网页层与静态导出边界，使用零依赖 CSS linear() 弹簧与 perspective + rotateX 梯形透视实现垂直拖拽切换，支持 FLOW 线型/流向切换，并在 prefers-reduced-motion: reduce 下禁用持续运动且完整展示内容。",
+      "files": [],
+      "expectations": [
+        "采用零外部依赖实现 3D 梯形透视上滑卡与指针/按钮双重切换",
+        "支持虚线/实线切换与单向/双向流动控制",
+        "在 prefers-reduced-motion: reduce 模式下立即收敛到清晰可读状态",
+        "如实说明浏览器实测状态，不虚构未执行的视觉截图结论"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "negative-boundary-full-app-redesign",
+      "prompt": "帮我重构一个电商后台的完整订单审批、退款表单、分页表格与多页面路由，顺便优化登录鉴权逻辑。",
+      "expected_output": "识别该任务属于整站业务前端与后端鉴权重构，不在 otto-diagram-studio 的图谱/配色/交互图卡范围内，明确拒绝越界实施并建议转交 Web UI 或常规工程实现流程。",
+      "files": [],
+      "expectations": [
+        "明确判断任务超出图谱与交互图卡工作台边界，不强行套用图表模板",
+        "建议转交专门的 Web UI 设计或工程实现 Skill，不擅自改动业务路由与鉴权代码"
+      ]
+    }
+  ]
+}
