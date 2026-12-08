@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="404" viewBox="0 0 1200 404"
+     role="img" aria-labelledby="ods-hero-zh-title ods-hero-zh-desc">
+  <title id="ods-hero-zh-title">otto-diagram-studio — 52 类 SVG 图谱、16×8 WCAG 配色、12 景动效与 68 组件工作台</title>
+  <desc id="ods-hero-zh-desc">otto-diagram-studio 视觉主图：左侧概述 52 类静态优先 SVG 技术图谱、16×8 校准深浅配色、12 种弹簧交互图卡与 68 组件矢量图鉴；右侧工作台样张展示单焦点架构流、1,024 组对比度读数与本地确定性测试结果。</desc>
+
+  <!-- 外层画布 -->
+  <rect x="1" y="1" width="1198" height="402" rx="22" fill="#111110" stroke="#282725" stroke-width="1.5"/>
+
+  <!-- 左侧细分割线 -->
+  <line x1="54" y1="74" x2="544" y2="74" stroke="#262523" stroke-width="1"/>
+  <line x1="54" y1="312" x2="544" y2="312" stroke="#262523" stroke-width="1"/>
+
+  <!-- 左栏文案 -->
+  <g id="hero-copy-zh" transform="translate(54 44)">
+    <text x="0" y="12" fill="#E06B53" data-theme-role="accent-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" letter-spacing="0.5">52 图型  |  16×8 配色  |  12 动效  |  68 组件</text>
+
+    <text x="0" y="96" fill="#F5F4F0" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="46" font-weight="750" letter-spacing="-1.2">otto-diagram-studio</text>
+
+    <text x="0" y="148" fill="#F5F4F0" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="600">静态优先的 SVG 技术图谱与交互工坊</text>
+    <text x="0" y="180" fill="#F5F4F0" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="600">全矩阵对比度校准，开箱即可本地校验</text>
+
+    <text x="0" y="226" fill="#CCCAC4" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19">覆盖 52 类架构与数据图型、1,024 组 WCAG 配色，</text>
+    <text x="0" y="254" fill="#CCCAC4" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19">内置 12 景弹簧图卡与 68 个组件矢量预览工作台。</text>
+
+    <!-- 底部元信息徽章 -->
+    <g transform="translate(0 284)">
+      <rect x="0" y="0" width="212" height="36" rx="8" fill="#F5F4F0"/>
+      <text x="106" y="24" text-anchor="middle" fill="#181816" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700">Python 3.10+ 零依赖</text>
+
+      <rect x="226" y="0" width="184" height="36" rx="8" fill="#22211F" stroke="#282725" stroke-width="1"/>
+      <text x="318" y="24" text-anchor="middle" fill="#CCCAC4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="600">MIT  |  宿主中立</text>
+    </g>
+  </g>
+
+  <!-- 右栏工作台样张 -->
+  <g id="focal-workbench-zh" transform="translate(584 36)">
+    <rect x="0" y="0" width="562" height="332" rx="16" fill="#181816" stroke="#3D3B37" stroke-width="1.5" data-theme-role="focal-card"/>
+
+    <!-- 四角校准锚点 -->
+    <rect x="-5" y="-5" width="10" height="10" rx="2" fill="#181816" stroke="#E06B53" stroke-width="1.5" data-theme-role="reticle"/>
+    <rect x="557" y="-5" width="10" height="10" rx="2" fill="#181816" stroke="#E06B53" stroke-width="1.5" data-theme-role="reticle"/>
+    <rect x="-5" y="327" width="10" height="10" rx="2" fill="#181816" stroke="#E06B53" stroke-width="1.5" data-theme-role="reticle"/>
+    <rect x="557" y="327" width="10" height="10" rx="2" fill="#181816" stroke="#E06B53" stroke-width="1.5" data-theme-role="reticle"/>
+
+    <text x="26" y="34" fill="#E06B53" data-theme-role="accent-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700">离线工作台样张  |  assets/index.html</text>
+    <line x1="26" y1="48" x2="536" y2="48" stroke="#262523" stroke-width="1"/>
+
+    <!-- 单焦点微缩架构图 -->
+    <rect x="26" y="64" width="510" height="114" rx="10" fill="#22211F" stroke="#282725" stroke-width="1"/>
+
+    <rect x="44" y="92" width="114" height="54" rx="8" fill="#181816" stroke="#9A9790" stroke-width="1.5"/>
+    <text x="101" y="125" text-anchor="middle" fill="#F5F4F0" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="600">边缘入口</text>
+
+    <line x1="158" y1="119" x2="206" y2="119" stroke="#A8A59E" stroke-width="2" stroke-dasharray="5 4"/>
+    <polygon points="204,113 216,119 204,125" fill="#E06B53" data-theme-role="accent-arrow"/>
+
+    <rect x="218" y="88" width="136" height="62" rx="8" fill="#291815" stroke="#E06B53" stroke-width="2"/>
+    <text x="286" y="125" text-anchor="middle" fill="#E06B53" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700">核心源站</text>
+
+    <line x1="354" y1="119" x2="400" y2="119" stroke="#A8A59E" stroke-width="2"/>
+    <polygon points="398,113 410,119 398,125" fill="#E06B53" data-theme-role="accent-arrow"/>
+
+    <rect x="412" y="92" width="106" height="54" rx="8" fill="#181816" stroke="#9A9790" stroke-width="1.5"/>
+    <text x="465" y="125" text-anchor="middle" fill="#F5F4F0" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="600">数据存储</text>
+
+    <!-- 实测读数卡 -->
+    <g transform="translate(26 196)">
+      <rect x="0" y="0" width="246" height="54" rx="8" fill="#111110" stroke="#282725" stroke-width="1"/>
+      <text x="16" y="24" fill="#9A9790" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="600">WCAG 对比度矩阵</text>
+      <text x="16" y="45" fill="#F5F4F0" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700">1,024 组 ≥ 4.65:1</text>
+
+      <rect x="264" y="0" width="246" height="54" rx="8" fill="#111110" stroke="#282725" stroke-width="1"/>
+      <text x="280" y="24" fill="#9A9790" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="600">内置视觉资产</text>
+      <text x="280" y="45" fill="#F5F4F0" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700">62 示例 + 68 组件图</text>
+
+      <rect x="0" y="66" width="510" height="46" rx="8" fill="#22211F" stroke="#282725" stroke-width="1"/>
+      <text x="18" y="95" fill="#F5F4F0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700">PASS</text>
+      <text x="76" y="95" fill="#CCCAC4" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18">9/9 回归单测  |  62 项无障碍自检通过</text>
+    </g>
+  </g>
+</svg>

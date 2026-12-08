@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="368" viewBox="0 0 1200 368"
+     role="img" aria-labelledby="ods-wf-zh-title ods-wf-zh-desc">
+  <title id="ods-wf-zh-title">otto-diagram-studio — 从图型选型到自检交付的四阶段工作流</title>
+  <desc id="ods-wf-zh-desc">四阶段横向流程图：阶段一从 52 类图型与 5 套模板选型；阶段二校准 16×8 WCAG 配色并导出 Profile；阶段三按需构建 12 景弹簧图卡与 68 组件视觉参考；阶段四执行无障碍、对比度与单测验证门禁。</desc>
+
+  <!-- 外层画框 -->
+  <rect x="1" y="1" width="1198" height="366" rx="22" fill="#111110" stroke="#282725" stroke-width="1.5"/>
+
+  <!-- 标题 -->
+  <text x="46" y="46" fill="#E06B53" data-theme-role="accent-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" letter-spacing="0.5">四模式执行路径  |  默认静态优先</text>
+  <text x="46" y="80" fill="#F5F4F0" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="700">按需切入单一模式，生成即过本地校验门禁</text>
+  <line x1="46" y1="98" x2="1154" y2="98" stroke="#262523" stroke-width="1"/>
+
+  <!-- 阶段 1 -->
+  <g transform="translate(46 122)">
+    <rect x="0" y="0" width="250" height="196" rx="14" fill="#181816" stroke="#282725" stroke-width="1.5"/>
+    <text x="20" y="34" fill="#E06B53" data-theme-role="accent-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700">01  静态图谱</text>
+    <text x="20" y="66" fill="#F5F4F0" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700">52 类图型选型</text>
+    <text x="20" y="100" fill="#CCCAC4" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18">基于 5 套模板与 62 个</text>
+    <text x="20" y="126" fill="#CCCAC4" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18">单焦点示例起步绘制</text>
+    <rect x="20" y="148" width="210" height="30" rx="6" fill="#22211F"/>
+    <text x="125" y="169" text-anchor="middle" fill="#CCCAC4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">diagram-catalog.md</text>
+  </g>
+
+  <line x1="298" y1="220" x2="322" y2="220" stroke="#9A9790" stroke-width="2"/>
+  <polygon points="319,214 331,220 319,226" fill="#E06B53" data-theme-role="accent-arrow"/>
+
+  <!-- 阶段 2 -->
+  <g transform="translate(332 122)">
+    <rect x="0" y="0" width="250" height="196" rx="14" fill="#181816" stroke="#282725" stroke-width="1.5"/>
+    <text x="20" y="34" fill="#E06B53" data-theme-role="accent-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700">02  配色校准</text>
+    <text x="20" y="66" fill="#F5F4F0" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700">16×8 WCAG 皮肤</text>
+    <text x="20" y="100" fill="#CCCAC4" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18">1,024 组对比度 ≥ 4.65:1</text>
+    <text x="20" y="126" fill="#CCCAC4" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18">支持导出 Profile 档案</text>
+    <rect x="20" y="148" width="210" height="30" rx="6" fill="#22211F"/>
+    <text x="125" y="169" text-anchor="middle" fill="#CCCAC4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">verify_contrast.py</text>
+  </g>
+
+  <line x1="584" y1="220" x2="608" y2="220" stroke="#9A9790" stroke-width="2"/>
+  <polygon points="605,214 617,220 605,226" fill="#E06B53" data-theme-role="accent-arrow"/>
+
+  <!-- 阶段 3 -->
+  <g transform="translate(618 122)">
+    <rect x="0" y="0" width="250" height="196" rx="14" fill="#181816" stroke="#282725" stroke-width="1.5"/>
+    <text x="20" y="34" fill="#E06B53" data-theme-role="accent-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700">03  交互工坊</text>
+    <text x="20" y="66" fill="#F5F4F0" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700">12 景动效与 68 UI</text>
+    <text x="20" y="100" fill="#CCCAC4" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18">零依赖弹簧卡片交互、</text>
+    <text x="20" y="126" fill="#CCCAC4" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18">流向控制与组件矢量图</text>
+    <rect x="20" y="148" width="210" height="30" rx="6" fill="#22211F"/>
+    <text x="125" y="169" text-anchor="middle" fill="#CCCAC4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">build_studio.py</text>
+  </g>
+
+  <line x1="870" y1="220" x2="894" y2="220" stroke="#9A9790" stroke-width="2"/>
+  <polygon points="891,214 903,220 891,226" fill="#E06B53" data-theme-role="accent-arrow"/>
+
+  <!-- 阶段 4（焦点校验门禁） -->
+  <g transform="translate(904 122)">
+    <rect x="0" y="0" width="250" height="196" rx="14" fill="#181816" stroke="#524F4A" stroke-width="2" data-theme-role="focal-stage"/>
+    <text x="20" y="34" fill="#E06B53" data-theme-role="accent-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700">04  合规门禁</text>
+    <text x="20" y="66" fill="#F5F4F0" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700">自检与回归验收</text>
+    <text x="20" y="100" fill="#CCCAC4" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18">核验无障碍、坐标系、</text>
+    <text x="20" y="126" fill="#CCCAC4" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18">离线字体与减弱动效</text>
+    <rect x="20" y="148" width="210" height="30" rx="6" fill="#291815" stroke="#E06B53" stroke-width="1"/>
+    <text x="125" y="169" text-anchor="middle" fill="#E06B53" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700">lint_diagram.py</text>
+  </g>
+</svg>

@@ -1,84 +1,143 @@
-# otto-diagram-studio
+<p align="right">
+  <strong>English</strong> | <a href="./README.zh-CN.md">简体中文</a> | <a href="./SKILL.md">SKILL.md</a>
+</p>
 
-一套融合 **52 种静态优先 SVG 技术图谱**、**16 套深浅皮肤 × 8 套多序列 WCAG 配色体系（1,024 组 ≥ 4.63:1）**、**12 种零依赖弹簧物理交互图卡** 以及 **DaisyUI v5 · 68 组件实时主题矢量图鉴** 的通用 Agent Skill 与离线交互工作台。
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/en/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/en/hero-light.svg">
+    <img src="./assets/readme/en/hero-light.svg" width="100%" alt="otto-diagram-studio hero showing 52 static-first SVG diagram types, 16x8 calibrated WCAG contrast skins, 12 spring motion cards, 68 visual UI previews, and a studio specimen panel reporting 1,024 contrast pairs at 4.65:1 or higher and 9/9 passing unit tests">
+  </picture>
+</p>
 
-它解决三个高频痛点：手工画架构/数据图容易挤字与跑偏、深浅切换时图表与强调色对比度不达标、网页展示图卡缺少克制流畅的交互与组件参考。
+**`otto-diagram-studio` is a host-neutral Agent Skill and offline visual workbench for 52 static-first SVG diagram types, 16×8 WCAG-calibrated skins, 12 spring-physics interactive diagram cards, and 68 theme-reactive DaisyUI v5 component previews.** Every color pair, SVG accessibility attribute, and studio build block is checked locally with zero-dependency Python 3.10+ standard-library scripts.
 
-## 核心能力
+<p align="center">
+  <a href="#quick-start">Quick Start</a> |
+  <a href="#why-it-exists">Why It Exists</a> |
+  <a href="#four-mode-workflow">Workflow</a> |
+  <a href="#studio-workbench">Workbench</a> |
+  <a href="#configuration-and-compatibility">Compatibility</a> |
+  <a href="#boundaries-privacy-and-security">Boundaries &amp; Privacy</a> |
+  <a href="#repository-layout">Layout</a>
+</p>
 
-- **52 类技术与数据图谱画廊**：涵盖架构、时序、状态机、ER、桑基、树图、热力、甘特、轴测分层、Git 图等全部 52 类视觉图型 + 10 个语义动画示例，内建一页式多列瑞士网格索引（`assets/index.html`）与 5 套基础模板（`assets/templates/`）。
-- **16×8 WCAG 配色与 Profile 导出**：内置 8 套暗色 + 8 套亮色校准皮肤、8 套数据色板与可点击 `S1–S8` 焦点色票，全矩阵 1,024 组配色对比度 ≥ 4.63:1，并可一键导出规范的 Client Profile Markdown 文件。
-- **12 景弹簧交互图卡工坊**：内建零依赖 CSS `linear()` 弹簧引擎，提供叠卡滑走、3D 梯形透视上滑、FLIP 手风琴、扫光翻转、扇形展开、章节叠放、环形 3D 轮播、原位展开、径向扩散、3D 折页、节点抽屉与 WAAPI 数据绘制，配合 `FLOW` 虚线/实线/点线与单双向流向控制。
-- **DaisyUI v5 · 68 组件视觉速查**：覆盖官方 7 大类全部 68 个组件，每张卡片均配备随当前皮肤、色板与 `S1–S8` 焦点实时换色的矢量预览图，支持中英文搜索、分类筛选与 2× 放大代码弹窗。
-- **确定性本地校验脚本**：附带 `verify_contrast.py`、`lint_diagram.py`、`daisy68_catalog.py` 与 `build_studio.py`，纯 Python 3.10+ 标准库运行，零第三方依赖。
+## Quick Start
 
-## 安装
+**Prerequisites:** Python 3.10+ (standard library only; no `pip` or `npm` packages required) and any modern browser to preview `assets/index.html`.
 
-### 方式一：交给 Agent 自动安装
+### 1. Install the Skill
 
-直接把本仓库地址发送给你的编程智能体（Agent），说明要安装并使用其中的 Skill 即可：
+**Hand the repository URL to your coding agent (recommended):**
 
 ```text
-请帮我安装并使用这个 Skill：https://github.com/Isaac-ingrid/otto-diagram-studio
+Please install and use this skill: https://github.com/Isaac-ingrid/otto-diagram-studio
 ```
 
-### 方式二：命令行一键安装
+**Or install via CLI:**
 
 ```bash
 npx skills add https://github.com/Isaac-ingrid/otto-diagram-studio
 ```
 
-## 快速使用
-
-1. **直接打开离线工作台**：在浏览器中打开仓库内的 `assets/index.html`，可在顶部切换 `52 图型画廊`、`动效工坊 · 12景` 与 `配色 & 68组件` 三个视图。
-2. **让 Agent 生成图谱或交互图卡**：
-   - 画架构/数据图：`帮我用 otto-diagram-studio 画一张微服务网关与事件流架构图，暗色皮肤，导出离线单文件 HTML`
-   - 配色与 Profile：`帮我挑一套高对比度亮色论文风配色，并验证 WCAG 对比度后生成 Client Profile`
-   - 交互图卡展示：`用 3D 梯形上滑卡片和 WAAPI 数据绘制做一个指标解读卡片页，要求支持减弱动效`
-3. **运行本地校验与工作台构建**：
+**Or clone manually** into your agent client's local skills directory:
 
 ```bash
-python scripts/verify_contrast.py --matrix
-python scripts/lint_diagram.py assets/examples/example-architecture.html
-python scripts/build_studio.py
+git clone https://github.com/Isaac-ingrid/otto-diagram-studio.git
+```
+
+### 2. Verify Locally
+
+```bash
 python -m unittest discover -s tests -v
 ```
 
-## 配置说明
+*Done when:* all 9 tests pass (`Ran 9 tests ... OK`), verifying the 1,024-pair WCAG contrast matrix (`min 4.65:1`), all 62 shipped diagram examples for SVG accessibility and safety, all 68 DaisyUI SVG previews, `references/diagram-catalog.md` parity, and `assets/index.html` synchronization.
 
-本 Skill **无需额外配置**，不要求任何 API Key、云端账号或后台常驻服务。如需在多个项目间复用个人配色规范，可在工作台的「配色 & 68组件」页导出 `.md` 文件并手动保存到 `~/.diagram-design/profiles/<slug>.md`。
+### 3. Open the Offline Workbench or Try a Prompt
 
-## 兼容性与依赖
+Open [`assets/index.html`](./assets/index.html) directly in a browser to browse the 52-type Swiss-grid gallery, 12 interactive motion scenes, and 68 live-themed component cards. Or prompt your agent directly:
 
-- **宿主兼容性**：完全遵循通用 `SKILL.md` 规范，宿主中立，不绑定特定厂商工具链或专属目录。
-- **运行依赖**：仅需 Python 3.10+ 标准库与现代浏览器；无需 `pip` 或 `npm` 依赖即可运行全部校验、测试与离线工作台。
-- **验证状态**：已在 Windows（Python 3.14 + Chromium）实机验证全部脚本、单元测试及桌面/移动浏览器渲染；macOS 与 Linux 采用跨平台标准库实现，待实机复验。
+```text
+Use otto-diagram-studio to draw a static-first SVG architecture diagram for Reader -> Edge CDN -> API Gateway -> Auth / Billing using a light single-focal palette, and run lint_diagram.py before delivery.
+```
 
-## 适用边界、数据与隐私
+```text
+Use otto-diagram-studio to pick a dark low-glare skin and categorical palette, verify contrast with verify_contrast.py, and output a ready-to-save Client Profile markdown snippet.
+```
 
-- **不做什么**：不替代整站前端架构设计与页面重构（交由专门的 Web UI Skill）、不负责纯文字润色或 GitHub 首页整版改写、不执行生产环境写入或自动推送远端仓库。
-- **数据与网络边界**：全部脚本 100% 本地离线执行，不采集遥测，不上传任何本地图表或代码。`assets/index.html` 与默认模板仅引用公开的 Google Fonts 样式表以改善排版，离线或屏蔽网络时自动降级为系统字体且零脚本报错。
-- **安全与权限边界**：只读取明确指定的图表或配置文件；覆盖目标文件或写入家目录配置前需获得用户确认。
+```text
+Use otto-diagram-studio to build an offline interactive card page featuring 3D trapezoid vertical swipe cards, dashed/solid bidirectional FLOW connectors, and prefers-reduced-motion support.
+```
 
-## 目录结构
+## Why It Exists
+
+Diagram generation often breaks down in three predictable ways: crowded boxes with overlapping labels, dark/light palettes whose accent text drops below WCAG 4.5:1 contrast, and bloated interactive demos that rely on heavy third-party frameworks.
+
+`otto-diagram-studio` keeps static-first diagrams and interactive web showcases cleanly separated while backing both with deterministic local checks:
+
+- **Single-focal 52-type catalog:** 5 starter templates (`assets/templates/`) and 62 live examples (`assets/examples/`: all 52 core visual types + 10 animated interactive diagrams) organized in a clean subfolder layout.
+- **Mathematically verified 16×8 color system:** 8 dark skins + 8 light skins paired with 8 categorical palettes (`1,024` swatch pairs + `80` skin role checks, calibrated to `>= 4.65:1` via `scripts/verify_contrast.py`).
+- **Zero-dependency interactive motion & 68 UI previews:** CSS `linear()` spring physics for 12 card idioms (including 3D trapezoid vertical swipe, FLIP reordering, `morphClip` expansion, and WAAPI data drawing) alongside 68 bespoke inline SVG previews mapped to DaisyUI v5's 7 official categories.
+
+## Four-Mode Workflow
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/en/workflow-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/en/workflow-light.svg">
+    <img src="./assets/readme/en/workflow-light.svg" width="100%" alt="Four-mode workflow diagram showing Step 1 pick one of 52 diagram types via diagram-catalog.md, Step 2 calibrate 16x8 WCAG skins via verify_contrast.py, Step 3 compose 12 spring cards and 68 UI previews via build_studio.py, and Step 4 enforce SVG accessibility and safety gates via lint_diagram.py">
+  </picture>
+</p>
+
+| Mode | When to use | Local script gate |
+| --- | --- | --- |
+| **Static Diagrams** | Architecture, sequence, state, ER, Sankey, Gantt, heatmap, exploded, or Git graphs (52 types) | `python scripts/lint_diagram.py <file>` |
+| **Color & Profiles** | Theme/palette pairing, custom hex checks, or `~/.diagram-design/profiles/<slug>.md` export | `python scripts/verify_contrast.py --matrix` |
+| **Motion Cards & 68 UI** | Interactive spring card showcases, FLOW connectors, and DaisyUI v5 component lookup | `python scripts/build_studio.py --check` |
+| **Export & Audit** | Accessible SVG validation, offline font checks (`--offline`), and regression testing | `python -m unittest discover -s tests -v` |
+
+## Studio Workbench
+
+Opening [`assets/index.html`](./assets/index.html) provides three self-contained tabs with zero runtime dependencies:
+
+1. **52-Type Gallery (`assets/examples/`):** A borderless multi-column Swiss-grid index showing all 62 canonical examples on one desktop screen with scope pills (`All 62` / `52 Core` / `10 Animated`), instant search, keyboard navigation, and a light/dark preview frame switch.
+2. **12-Scene Motion Workshop:** Swipe deck, 3D trapezoid vertical swipe, FLIP accordion, specular flip card, arc fan, sticky stack, 3D ring carousel, `morphClip` expand, radial polarity ripple, 3D fold reveal, bottom sheet/popover, and WAAPI data draw + stacked toasts—paired with clickable `S1–S8` focal swatches, `FLOW` line/direction toggles, smooth-brake marquee, and magnetic dock.
+3. **Color System & 68 Visual Components:** Live 16×8 skin/palette switcher, 6 curated pairings, one-click Client Profile `.md` copy/download, and 68 theme-reactive SVG component cards with search, category filters, and a 2× code-inspector modal.
+
+## Configuration and Compatibility
+
+- **Configuration:** No configuration, API keys, cloud accounts, or background daemons are required. Optional reusable profiles exported from the workbench can be saved manually to `~/.diagram-design/profiles/<slug>.md`.
+- **Host Compatibility:** Fully host-neutral `SKILL.md` format; does not hardcode host-specific directories, commands, or proprietary APIs.
+- **Runtime & Verification Status:** Core scripts use Python 3.10+ standard library only. Tested on Windows (Python 3.14 + Chromium) across unit tests, contrast audits, accessibility linting, and desktop (`1440×900`) plus mobile (`390×844`, `prefers-reduced-motion: reduce`) browser checks. macOS and Linux rely on standard-library path handling and remain to be verified on native machines.
+
+## Boundaries, Privacy, and Security
+
+- **Out of scope:** Full multi-page web application architecture or form/routing overhauls (use a dedicated Web UI skill), prose-only copyediting, or automated remote repository publishing.
+- **Data & Network Boundary:** All Python scripts run 100% offline with zero telemetry and never upload local files. Default HTML templates and `assets/index.html` include a public Google Fonts stylesheet link for editorial faces and fall back cleanly to system fonts offline; pass `--offline` to `scripts/lint_diagram.py` to enforce zero external URLs in standalone outputs.
+- **Write Safety:** Agents only read explicitly targeted diagram or profile files and ask for confirmation before overwriting existing deliverables or writing to home-directory profile paths.
+
+## Repository Layout
 
 ```text
 otto-diagram-studio/
-├── SKILL.md                  # Agent 触发路由与执行入口
-├── README.md                 # 使用说明与安装入口
-├── LICENSE                   # MIT License
-├── THIRD_PARTY_LICENSES.txt  # 上游开源项目 MIT 署名与致谢
+├── SKILL.md                      # Agent mode routing and execution workflow
+├── README.md                     # English documentation (primary)
+├── README.zh-CN.md               # Simplified Chinese documentation
+├── LICENSE                       # MIT License
+├── THIRD_PARTY_LICENSES.txt      # Upstream MIT attributions
 ├── assets/
-│   ├── index.html            # 一站式交互画廊与 12 景 / 68 组件工作台
-│   ├── icons.html            # 内置 SVG 图标库
-│   ├── templates/            # 5 套静态/暗色/杂志/动效/终端起始模板
-│   └── examples/             # 62 个精选示例（52 主图型 + 10 语义动画）
-├── references/               # 按需加载的 4 份领域参考文档
-├── scripts/                  # 对比度校验、SVG 静态检查、68 组件库与构建脚本
-├── tests/                    # unittest 回归测试集
-└── evals/                    # 评估用例集
+│   ├── index.html                # Offline 3-tab studio workbench
+│   ├── icons.html                # Embedded SVG icon sheet
+│   ├── readme/                   # Dual-theme EN & ZH SVG visuals
+│   ├── templates/                # 5 starter templates (light, dark, full, motion, terminal)
+│   └── examples/                 # 62 live examples (52 core visual types + 10 animated)
+├── references/                   # On-demand guides linked from SKILL.md
+├── scripts/                      # verify_contrast.py, lint_diagram.py, daisy68_catalog.py, build_studio.py
+├── tests/                        # unittest regression suite (9 tests)
+└── evals/                        # Task evaluation cases
 ```
 
-## 开源许可与致谢
+## License and Attribution
 
-本项目基于 **MIT License** 开源（见 `LICENSE`）。52 类静态图谱模板与示例、弹簧物理动效原语及 68 组件分类体系分别参考并遵循 `diagram-design`、`oil-ui` 与 `daisyUI` 的 MIT 许可协议，完整版权声明见 `THIRD_PARTY_LICENSES.txt`。
+Released under the **MIT License** ([`LICENSE`](./LICENSE)). The 52 diagram type templates/examples, zero-dependency spring motion idioms, and 68-component taxonomy adapt and acknowledge MIT-licensed upstream work from `diagram-design`, `oil-ui`, and `daisyUI`; see [`THIRD_PARTY_LICENSES.txt`](./THIRD_PARTY_LICENSES.txt).
