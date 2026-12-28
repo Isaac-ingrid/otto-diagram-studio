@@ -11,6 +11,7 @@ Every component carries:
 """
 
 from __future__ import annotations
+import argparse
 import json
 import re
 import xml.etree.ElementTree as ET
@@ -216,7 +217,7 @@ DAISY_68_ITEMS: list[dict[str, str]] = [
         "cat": "Data Display",
         "cls": ".aura",
         "desc": "柔焦色彩光晕衬托核心指标卡或首屏焦点图表。",
-        "snippet": '<div class="aura bg-primary/30"><div class="card">WCAG 4.63:1</div></div>',
+        "snippet": '<div class="aura bg-primary/30"><div class="card">WCAG AA</div></div>',
         "svg": _svg(
             f'<defs><radialGradient id="d68-aura-1" cx="38%" cy="42%" r="55%"><stop offset="0%" stop-color="{ACC}" stop-opacity="0.45"/><stop offset="100%" stop-color="{ACC}" stop-opacity="0"/></radialGradient>'
             f'<radialGradient id="d68-aura-2" cx="68%" cy="62%" r="52%"><stop offset="0%" stop-color="{C1}" stop-opacity="0.42"/><stop offset="100%" stop-color="{C1}" stop-opacity="0"/></radialGradient></defs>'
@@ -662,7 +663,7 @@ DAISY_68_ITEMS: list[dict[str, str]] = [
         "zh": "分页导航条",
         "cat": "Navigation",
         "cls": ".join",
-        "desc": "紧密拼接的页码按钮组，适合 52 图型或 68 组件分页浏览。",
+        "desc": "紧密拼接的页码按钮组，适合 68 图型或 68 组件分页浏览。",
         "snippet": '<div class="join"><button class="join-item btn">1</button><button class="join-item btn btn-active">2</button></div>',
         "svg": _svg(
             f'<rect x="22" y="44" width="176" height="36" rx="9" {CARD}/>'
@@ -1040,7 +1041,7 @@ DAISY_68_ITEMS: list[dict[str, str]] = [
         "cat": "Data Input",
         "cls": ".input",
         "desc": "带图标与焦点外环的单行输入框，驱动图型实时检索。",
-        "snippet": '<input type="search" placeholder="Search 52 diagrams…" class="input input-bordered"/>',
+        "snippet": '<input type="search" placeholder="Search 68 diagrams…" class="input input-bordered"/>',
         "svg": _svg(
             f'<text x="26" y="38" fill="{MUTED}" font-size="9" font-weight="700" font-family="var(--font-mono)">SEARCH DIAGRAMS</text>'
             f'<rect x="24" y="45" width="172" height="36" rx="9" fill="var(--well-card)" stroke="{ACC}" stroke-width="1.6"/>'
@@ -1173,7 +1174,7 @@ DAISY_68_ITEMS: list[dict[str, str]] = [
         "svg": _svg(
             f'<rect x="18" y="14" width="184" height="96" rx="10" {CARD}/>'
             f'<rect x="78" y="25" width="64" height="13" rx="6.5" fill="{ACCT}"/>'
-            f'<text x="110" y="34.5" text-anchor="middle" fill="{ACC}" font-size="7.5" font-weight="800" font-family="var(--font-mono)">52 TYPES</text>'
+            f'<text x="110" y="34.5" text-anchor="middle" fill="{ACC}" font-size="7.5" font-weight="800" font-family="var(--font-mono)">68 TYPES</text>'
             f'<rect x="46" y="46" width="128" height="10" rx="5" fill="{INK}"/>'
             f'<rect x="64" y="62" width="92" height="5.5" rx="2.7" fill="{MUTED}" opacity="0.5"/>'
             f'<rect x="54" y="78" width="54" height="20" rx="6" fill="{ACC}"/>'
@@ -1273,7 +1274,7 @@ DAISY_68_ITEMS: list[dict[str, str]] = [
         "cat": "Mockup",
         "cls": ".mockup-code",
         "desc": "带行号与命令提示符的深色终端窗，用于展示导出命令与 CLI。",
-        "snippet": '<div class="mockup-code"><pre data-prefix="$"><code>python3 scripts/verify-docs-sync.py</code></pre></div>',
+        "snippet": '<div class="mockup-code"><pre data-prefix="$"><code>python3 scripts/build_studio.py --check</code></pre></div>',
         "svg": _svg(
             f'<rect x="18" y="14" width="184" height="96" rx="10" fill="{INK}"/>'
             f'<circle cx="32" cy="26" r="3" fill="{C3}"/><circle cx="42" cy="26" r="3" fill="{C2}"/><circle cx="52" cy="26" r="3" fill="{C5}"/>'
@@ -1327,22 +1328,38 @@ DAISY_68_ITEMS: list[dict[str, str]] = [
 
 
 def validate_catalog() -> dict[str, int]:
-    assert len(DAISY_68_ITEMS) == 68, f"Expected 68 items, got {len(DAISY_68_ITEMS)}"
     counts: dict[str, int] = {}
     seen_names: set[str] = set()
     seen_ids: set[str] = set()
     for item in DAISY_68_ITEMS:
+        for field in ("name", "zh", "cat", "cls", "desc", "snippet", "svg"):
+            if not isinstance(item.get(field), str) or not item[field].strip():
+                raise ValueError(f"Missing component field: {field}")
         name = item["name"]
-        assert name not in seen_names, f"Duplicate name: {name}"
+        if name in seen_names:
+            raise ValueError(f"Duplicate name: {name}")
         seen_names.add(name)
         counts[item["cat"]] = counts.get(item["cat"], 0) + 1
-        svg = item["svg"]
-        assert "data-type=" not in svg, f"Forbidden data-type in {name}"
-        ET.fromstring(svg)
-        for m in re.finditer(r'\bid="([^"]+)"', svg):
-            gid = m.group(1)
-            assert gid not in seen_ids, f"Duplicate SVG id {gid} in {name}"
-            seen_ids.add(gid)
+        try:
+            root = ET.fromstring(item["svg"])
+        except ET.ParseError as exc:
+            raise ValueError(f"Invalid SVG in {name}: {exc}") from exc
+        if (root.tag != "svg" or root.get("viewBox") != "0 0 220 124"
+                or root.get("aria-hidden") != "true" or len(root) == 0):
+            raise ValueError(f"Invalid preview root in {name}")
+        ids = set()
+        for node in root.iter():
+            if "data-type" in node.attrib:
+                raise ValueError(f"Forbidden data-type in {name}")
+            if "id" in node.attrib:
+                ident = node.attrib["id"]
+                if not ident or ident in seen_ids:
+                    raise ValueError(f"Empty or duplicate SVG id {ident!r} in {name}")
+                seen_ids.add(ident)
+                ids.add(ident)
+        for ref in re.findall(r"""url\(\s*['"]?#([^'")\s]+)""", item["svg"]):
+            if ref not in ids:
+                raise ValueError(f"Unresolved #{ref} in {name}")
     expected = {
         "Actions": 6,
         "Data Display": 19,
@@ -1352,10 +1369,28 @@ def validate_catalog() -> dict[str, int]:
         "Layout": 8,
         "Mockup": 4,
     }
-    assert counts == expected, f"Category mismatch: {counts} vs {expected}"
+    if counts != expected:
+        raise ValueError(f"Category mismatch: {counts} vs {expected}")
     return counts
 
 
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Validate DaisyUI preview metadata and SVGs")
+    parser.add_argument("--json", action="store_true")
+    args = parser.parse_args()
+    try:
+        counts = validate_catalog()
+        report = {"status": "OK", "categories": counts, "components": sum(counts.values())}
+    except ValueError as exc:
+        report = {"status": "FAIL", "error": str(exc)}
+    if args.json:
+        print(json.dumps(report))
+    elif "error" in report:
+        print(report["error"])
+    else:
+        print(f"OK DaisyUI catalog: {report['components']} components in {len(counts)} categories")
+    return int(report["status"] != "OK")
+
+
 if __name__ == "__main__":
-    print("Validated DaisyUI 68 visual catalog:", validate_catalog())
-    print("JSON payload size:", len(json.dumps(DAISY_68_ITEMS, ensure_ascii=False)), "chars")
+    raise SystemExit(main())

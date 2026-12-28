@@ -2,12 +2,13 @@
 """WCAG 2.x contrast verifier for otto-diagram-studio's 16 skins x 8 palettes and Client Profiles.
 
 Pure Python 3.10+ standard library. Single source of truth for the 16 calibrated
-skins (8 dark + 8 light) and 8 categorical palettes (1,024 combinations >= 4.63:1).
+skins (8 dark + 8 light) and 8 categorical palettes (1,024 combinations on each surface).
 
 Usage:
   python scripts/verify_contrast.py --matrix [--json]
   python scripts/verify_contrast.py --pair "#af3029" "#fffcf0" [--min-ratio 4.5] [--json]
-  python scripts/verify_contrast.py --profile path/to/profile.md [--json]
+  python scripts/verify_contrast.py --profile path/to/profile.md [--strict-profile] [--json]
+  python scripts/verify_contrast.py --export-profile mocha catppuccin [--series 3] [--date YYYY-MM-DD]
 """
 
 from __future__ import annotations
@@ -16,6 +17,7 @@ import argparse
 import json
 import re
 import sys
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -62,7 +64,7 @@ THEMES: dict[str, dict[str, str]] = {
         "bc": "#ecf0f7", "muted": "#b2bcd1", "primary": "#93c5fd", "pc": "#1e222b",
         "neutral": "#1a1e26", "nc": "#ecf0f7",
         "border": "rgba(236,240,247,0.10)", "borderStrong": "rgba(236,240,247,0.22)",
-        "wbg": "#2a303c", "wcard": "#333b4a", "wink": "#ecf0f7", "wmut": "#b2bcd1",
+        "wbg": "#2a303c", "wcard": "#2d3542", "wink": "#ecf0f7", "wmut": "#b2bcd1",
         "wrule": "rgba(236,240,247,0.22)", "wacc": "#fbbf24", "wlnk": "#67e8f9", "sacc": "#fbbf24",
     },
     "rosepine": {
@@ -89,7 +91,7 @@ THEMES: dict[str, dict[str, str]] = {
         "bc": "#d3c6aa", "muted": "#a7b3a8", "primary": "#a7c080", "pc": "#1e2326",
         "neutral": "#1e2326", "nc": "#d3c6aa",
         "border": "rgba(211,198,170,0.13)", "borderStrong": "rgba(211,198,170,0.25)",
-        "wbg": "#2d353b", "wcard": "#374148", "wink": "#d3c6aa", "wmut": "#a7b3a8",
+        "wbg": "#2d353b", "wcard": "#293138", "wink": "#d3c6aa", "wmut": "#a7b3a8",
         "wrule": "rgba(211,198,170,0.22)", "wacc": "#e69875", "wlnk": "#7fbbb3", "sacc": "#e69875",
     },
     "flexoki": {
@@ -131,11 +133,11 @@ THEMES: dict[str, dict[str, str]] = {
     "emerald": {
         "name": "Emerald Editorial", "pol": "light", "wpol": "light",
         "b1": "#f3f7f4", "b2": "#e7f0ea", "b3": "#d9e6de",
-        "bc": "#172b24", "muted": "#3f5a50", "primary": "#0f766e", "pc": "#ffffff",
+        "bc": "#172b24", "muted": "#3f5a50", "primary": "#0e6b63", "pc": "#ffffff",
         "neutral": "#132620", "nc": "#f3f7f4",
         "border": "rgba(23,43,36,0.12)", "borderStrong": "rgba(23,43,36,0.24)",
         "wbg": "#f3f7f4", "wcard": "#ffffff", "wink": "#172b24", "wmut": "#3f5a50",
-        "wrule": "rgba(23,43,36,0.18)", "wacc": "#0f766e", "wlnk": "#1d4ed8", "sacc": "#0f766e",
+        "wrule": "rgba(23,43,36,0.18)", "wacc": "#0e6b63", "wlnk": "#1d4ed8", "sacc": "#0e6b63",
     },
     "cupcake": {
         "name": "Cupcake Warm", "pol": "light", "wpol": "light",
@@ -149,11 +151,11 @@ THEMES: dict[str, dict[str, str]] = {
     "silk": {
         "name": "Silk Minimal", "pol": "light", "wpol": "light",
         "b1": "#f8f8f6", "b2": "#efefe9", "b3": "#e4e4dc",
-        "bc": "#1c1917", "muted": "#57534e", "primary": "#b45309", "pc": "#ffffff",
+        "bc": "#1c1917", "muted": "#57534e", "primary": "#a04708", "pc": "#ffffff",
         "neutral": "#1c1917", "nc": "#f8f8f6",
         "border": "rgba(28,25,23,0.12)", "borderStrong": "rgba(28,25,23,0.24)",
         "wbg": "#f8f8f6", "wcard": "#ffffff", "wink": "#1c1917", "wmut": "#57534e",
-        "wrule": "rgba(28,25,23,0.18)", "wacc": "#b45309", "wlnk": "#1d4ed8", "sacc": "#b45309",
+        "wrule": "rgba(28,25,23,0.18)", "wacc": "#a04708", "wlnk": "#1d4ed8", "sacc": "#a04708",
     },
     "caramel": {
         "name": "Caramel Studio", "pol": "light", "wpol": "light",
@@ -211,7 +213,7 @@ PALETTES: dict[str, dict[str, Any]] = {
 
 
 def hex_to_rgb(hex_color: str) -> tuple[int, int, int]:
-    cleaned = hex_color.strip().lstrip("#")
+    cleaned = hex_color.strip().removeprefix("#")
     if len(cleaned) == 3:
         cleaned = "".join(c * 2 for c in cleaned)
     if not re.fullmatch(r"[0-9a-fA-F]{6}", cleaned):
@@ -219,150 +221,288 @@ def hex_to_rgb(hex_color: str) -> tuple[int, int, int]:
     return int(cleaned[0:2], 16), int(cleaned[2:4], 16), int(cleaned[4:6], 16)
 
 
-def relative_luminance(hex_color: str) -> float:
-    def channel(v: int) -> float:
-        s = v / 255.0
-        return s / 12.92 if s <= 0.03928 else ((s + 0.055) / 1.055) ** 2.4
+def color(value: str) -> tuple[int, int, int, float]:
+    match = re.fullmatch(
+        r"rgba\(\s*([0-9]{1,3})\s*,\s*([0-9]{1,3})\s*,\s*([0-9]{1,3})\s*,\s*([0-9]*\.?[0-9]+)\s*\)",
+        value.strip(), re.I,
+    )
+    if not match:
+        return (*hex_to_rgb(value), 1.0)
+    r, g, b = map(int, match.groups()[:3])
+    alpha = float(match[4])
+    if max(r, g, b) > 255 or not 0 <= alpha <= 1:
+        raise ValueError(f"Invalid RGBA color: {value!r}")
+    return r, g, b, alpha
 
-    r, g, b = hex_to_rgb(hex_color)
+
+def relative_luminance(value: str, background: str | None = None) -> float:
+    def channel(v: float) -> float:
+        s = v / 255.0
+        return s / 12.92 if s <= 0.04045 else ((s + 0.055) / 1.055) ** 2.4
+
+    r, g, b, alpha = color(value)
+    if alpha < 1:
+        if background is None or color(background)[3] != 1:
+            raise ValueError("Translucent colors require an opaque background")
+        # Composite in sRGB before linearization, without rounding to 8 bits.
+        r, g, b = (x * alpha + y * (1 - alpha) for x, y in zip((r, g, b), color(background)))
     return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b)
 
 
 def contrast_ratio(fg: str, bg: str) -> float:
-    l1 = relative_luminance(fg)
-    l2 = relative_luminance(bg)
-    hi, lo = max(l1, l2), min(l1, l2)
-    return (hi + 0.05) / (lo + 0.05)
+    l1, l2 = relative_luminance(fg, bg), relative_luminance(bg)
+    return (max(l1, l2) + 0.05) / (min(l1, l2) + 0.05)
+
+
+ON_ACCENT = {"dark": "#14191f", "light": "#ffffff"}
+CHROME = {"b1": ["bc", "muted", "primary", "sacc"], "b2": ["bc", "muted", "primary", "sacc"],
+          "b3": ["bc", "muted", "primary", "sacc"], "primary": ["pc"], "neutral": ["nc"]}
 
 
 def audit_matrix(min_ratio: float = 4.5) -> dict[str, Any]:
-    failures: list[dict[str, Any]] = []
-    min_cr = 21.0
-    total_pairs = 0
-    role_checks = 0
+    failures = []
+    minima = {}
+    counts = {}
 
-    for tkey, theme in THEMES.items():
-        wbg = theme["wbg"]
-        on_acc = "#14191f" if theme["wpol"] == "dark" else "#ffffff"
-        for role_name, fg in (
-            ("well-ink", theme["wink"]),
-            ("well-muted", theme["wmut"]),
-            ("well-accent", theme["wacc"]),
-            ("well-link", theme["wlnk"]),
-        ):
-            ratio = contrast_ratio(fg, wbg)
-            role_checks += 1
-            min_cr = min(min_cr, ratio)
-            if ratio < min_ratio:
-                failures.append({"scope": f"{tkey}:{role_name}", "fg": fg, "bg": wbg, "ratio": round(ratio, 2)})
+    def check(group: str, scope: str, fg: str, bg: str) -> None:
+        ratio = contrast_ratio(fg, bg)
+        counts[group] = counts.get(group, 0) + 1
+        minima[group] = min(ratio, minima.get(group, 21))
+        if ratio < min_ratio:
+            failures.append({"scope": scope, "fg": fg, "bg": bg, "ratio": round(ratio, 5)})
 
-        on_acc_ratio = contrast_ratio(on_acc, theme["wacc"])
-        role_checks += 1
-        if on_acc_ratio < min_ratio:
-            failures.append({"scope": f"{tkey}:on-accent", "fg": on_acc, "bg": theme["wacc"], "ratio": round(on_acc_ratio, 2)})
-
+    if len(THEMES) != 16 or len(PALETTES) != 8 or any(
+        len(p[pol]) != 8 for p in PALETTES.values() for pol in ON_ACCENT
+    ):
+        raise ValueError("Expected 16 themes and 8 palettes of 8 light and 8 dark colors")
+    for key, t in THEMES.items():
+        on = ON_ACCENT[t["wpol"]]
+        for bg in ("wbg", "wcard"):
+            for role in ("wink", "wmut", "wacc", "wlnk"):
+                check("roles", f"{key}:{role}/{bg}", t[role], t[bg])
+        check("roles", f"{key}:on-accent", on, t["wacc"])
+        for bg, roles in CHROME.items():
+            for role in roles:
+                check("roles", f"{key}:{role}/{bg}", t[role], t[bg])
         for pkey, pal in PALETTES.items():
-            for idx, swatch in enumerate(pal[theme["wpol"]], 1):
-                total_pairs += 1
-                ratio = contrast_ratio(swatch, wbg)
-                min_cr = min(min_cr, ratio)
-                if ratio < min_ratio:
-                    failures.append({"scope": f"{tkey}:{pkey}:S{idx}", "fg": swatch, "bg": wbg, "ratio": round(ratio, 2)})
-
+            for i, swatch in enumerate(pal[t["wpol"]]):
+                scope = f"{key}:{pkey}:S{i + 1}"
+                check("palette", scope + "/wbg", swatch, t["wbg"])
+                check("card", scope + "/wcard", swatch, t["wcard"])
+                check("badge", scope + "/badge", on, swatch)
+                # Stage labels use the outer polarity, even on a light well in a dark UI.
+                for bg in ("b1", "b2"):
+                    check("stage", scope + "/" + bg, pal[t["pol"]][i], t[bg])
     return {
-        "status": "OK" if not failures else "FAIL",
-        "themes": len(THEMES),
-        "palettes": len(PALETTES),
-        "palette_pairs_checked": total_pairs,
-        "role_checks": role_checks,
-        "min_ratio": round(min_cr, 2),
-        "threshold": min_ratio,
-        "failures": failures,
+        "status": "FAIL" if failures else "OK", "themes": len(THEMES), "palettes": len(PALETTES),
+        "palette_pairs_checked": counts["palette"], "role_checks": counts["roles"],
+        "counts": counts, "total_checks": sum(counts.values()),
+        "minima": {k: round(v, 5) for k, v in minima.items()},
+        "min_ratio": round(min(minima.values()), 5), "threshold": min_ratio, "failures": failures,
     }
 
 
-def audit_profile(profile_path: Path, min_ratio: float = 4.5) -> dict[str, Any]:
-    text = profile_path.read_text(encoding="utf-8")
-    rows: dict[str, tuple[str, str]] = {}
-    for line in text.splitlines():
-        m = re.match(r"^\|\s*`([^`]+)`\s*\|[^|]+\|\s*`([^`]+)`\s*\|\s*`([^`]+)`\s*\|", line)
-        if m:
-            rows[m.group(1).strip()] = (m.group(2).strip(), m.group(3).strip())
+PROFILE_ROLES = {
+    "paper": "Page background", "paper-2": "Card background", "ink": "Primary text",
+    "muted": "Secondary text", "soft": "Sublabels", "rule": "Decorative hairline",
+    "rule-solid": "Decorative border", "accent": "Focal text", "on-accent": "Solid badge text",
+    "accent-tint": "Decorative fill", "link": "External links",
+    **{f"cat-{i}": f"Series {i}" for i in range(1, 9)},
+}
 
-    required = ("paper", "ink", "muted", "accent", "link")
-    missing = [r for r in required if r not in rows]
-    if missing:
-        return {"status": "FAIL", "error": f"Missing required roles: {', '.join(missing)}", "failures": []}
 
-    failures: list[dict[str, Any]] = []
-    checks: list[dict[str, Any]] = []
-    for skin_idx, skin_name in ((0, "light"), (1, "dark")):
-        bg = rows["paper"][skin_idx]
-        for role in ("ink", "muted", "soft", "accent", "link"):
+def profile_base(theme: str, pol: str) -> dict[str, str]:
+    t = THEMES[theme]
+    if pol != t["wpol"]:
+        t = THEMES["flexoki" if pol == "light" else "daisy-dark"]
+    # DaisyUI Dark has a light diagram well. Its dark column uses the outer skin.
+    if t["wpol"] != pol:
+        t = dict(t, wbg=t["b1"], wcard=t["b2"], wink=t["bc"], wmut=t["muted"],
+                 wacc=t["sacc"], wlnk="#7db4ff", wrule=t["border"])
+    return {"paper": t["wbg"], "paper-2": t["wcard"], "ink": t["wink"], "muted": t["wmut"],
+            "soft": t["wmut"], "rule": t["wrule"], "rule-solid": t["borderStrong"],
+            "link": t["wlnk"], "accent": t["wacc"], "on-accent": ON_ACCENT[pol]}
+
+
+def render_profile(theme: str, palette: str, series: int | None, day: str) -> str:
+    columns = []
+    for pol in ("light", "dark"):
+        roles = profile_base(theme, pol)
+        roles.update({f"cat-{i}": c for i, c in enumerate(PALETTES[palette][pol], 1)})
+        if series is not None:
+            roles["accent"] = roles[f"cat-{series}"]
+        r, g, b = hex_to_rgb(roles["accent"])
+        roles["accent-tint"] = f"rgba({r},{g},{b},{0.11 if pol == 'light' else 0.18})"
+        columns.append(roles)
+    slug = f"{theme}-{palette}" + (f"-s{series}" if series else "")
+    lines = ["<!-- diagram-design-profile", f"name: {THEMES[theme]['name']} · {PALETTES[palette]['name']}",
+             f"slug: {slug}", "source-url: none", f"created: {day}", f"updated: {day}",
+             "notes: Generated from otto-diagram-studio", "-->", "# Style Guide", "",
+             "| Role | Purpose | Default (light) | Default (dark) |", "|---|---|---|---|"]
+    for role, purpose in PROFILE_ROLES.items():
+        lines.append(f"| `{role}` | {purpose} | `{columns[0][role]}` | `{columns[1][role]}` |")
+    return "\n".join(lines + ["", "Font source: `system`", ""])
+
+
+def check_profile(text: str, min_ratio: float = 4.5, strict: bool = False) -> dict[str, Any]:
+    text = text.replace("\r\n", "\n")
+    marker = "<!-- diagram-design-profile"
+    header, sep, body = text.strip().partition("-->")
+    if not sep or not header.startswith(marker + "\n") or text.count(marker) != 1:
+        raise ValueError("Expected one diagram-design-profile header at the start")
+    meta = {}
+    for line in header.splitlines()[1:]:
+        key, colon, value = line.partition(":")
+        if not colon or not key.strip() or key.strip() in meta:
+            raise ValueError("Malformed or duplicate profile metadata")
+        meta[key.strip()] = value.strip()
+    for field in ("name", "slug", "source-url", "created", "updated", "notes"):
+        if not meta.get(field):
+            raise ValueError(f"Missing metadata: {field}")
+    if meta["slug"] == "default" or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,63}", meta["slug"]):
+        raise ValueError("Invalid or reserved profile slug")
+    for field in ("created", "updated"):
+        if date.fromisoformat(meta[field]).isoformat() != meta[field]:
+            raise ValueError(f"Expected YYYY-MM-DD for {field}")
+    if meta["created"] > meta["updated"]:
+        raise ValueError("updated precedes created")
+    if not body.lstrip().startswith("# Style Guide\n"):
+        raise ValueError("Missing # Style Guide")
+    rows = {}
+    if strict and not re.search(r"(?im)^\|\s*Role\s*\|[^|]+\|[^|]*light[^|]*\|[^|]*dark[^|]*\|\s*$", body):
+        raise ValueError("Expected Role, Purpose, light and dark column headings")
+    for line in body.splitlines():
+        if not line.lstrip().startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if cells[0].lower() == "role" or re.fullmatch(r":?-+:?", cells[0]):
+            continue
+        if len(cells) != 4 or not all(re.fullmatch(r"`[^`]+`", cells[i]) for i in (0, 2, 3)):
+            raise ValueError("Malformed profile table row")
+        role = cells[0][1:-1]
+        if role.startswith("cat-") and role not in PROFILE_ROLES:
+            raise ValueError(f"Unknown series role: {role}")
+        if role in rows:
+            raise ValueError(f"Duplicate role: {role}")
+        rows[role] = (cells[2][1:-1], cells[3][1:-1])
+        for value in rows[role]:
+            color(value)
+    # Older studio exports placed the swatches after the table.
+    legacy = {}
+    for line in body.splitlines():
+        if not line.startswith("Series ("):
+            continue
+        match = re.fullmatch(r"Series \(.+ (light|dark)\): (.+)", line)
+        if not match or match[1] in legacy:
+            raise ValueError("Invalid legacy series")
+        legacy[match[1]] = [v.strip() for v in match[2].split(",")]
+    if legacy:
+        if strict or any(k.startswith("cat-") for k in rows) or any(len(legacy.get(k, [])) != 8 for k in ON_ACCENT):
+            raise ValueError("Use eight explicit cat-* rows for a complete profile")
+        for i, pair in enumerate(zip(legacy["light"], legacy["dark"]), 1):
+            rows[f"cat-{i}"] = pair
+        rows.setdefault("on-accent", (ON_ACCENT["light"], ON_ACCENT["dark"]))
+    required = set(PROFILE_ROLES) if strict else {"paper", "ink", "muted", "accent", "link"}
+    if any(k.startswith("cat-") for k in rows):
+        required.update(f"cat-{i}" for i in range(1, 9))
+        required.add("on-accent")
+    if missing := sorted(required - rows.keys()):
+        raise ValueError("Missing required roles: " + ", ".join(missing))
+
+    failures, checks = [], []
+    for idx, skin in enumerate(("light", "dark")):
+        for role in ("ink", "muted", "soft", "accent", "link", *(k for k in rows if k.startswith("cat-"))):
             if role not in rows:
                 continue
-            fg = rows[role][skin_idx]
-            if not fg.startswith("#"):
-                continue
-            ratio = contrast_ratio(fg, bg)
-            entry = {"skin": skin_name, "role": role, "fg": fg, "bg": bg, "ratio": round(ratio, 2)}
-            checks.append(entry)
-            if ratio < min_ratio:
-                failures.append(entry)
+            pairs = [(role, "paper")]
+            if "paper-2" in rows:
+                pairs.append((role, "paper-2"))
+            if "on-accent" in rows and (role == "accent" or role.startswith("cat-")):
+                pairs.append(("on-accent", role))
+            for foreground, background in pairs:
+                fg, bg = rows[foreground][idx], rows[background][idx]
+                ratio = contrast_ratio(fg, bg)
+                entry = {"skin": skin, "role": foreground, "surface": background,
+                         "fg": fg, "bg": bg, "ratio": round(ratio, 5)}
+                checks.append(entry)
+                if ratio < min_ratio:
+                    failures.append(entry)
+    return {"status": "FAIL" if failures else "OK", "checks": checks, "failures": failures,
+            "complete": not legacy and PROFILE_ROLES.keys() <= rows.keys(), "threshold": min_ratio}
 
-    return {
-        "status": "OK" if not failures else "FAIL",
-        "profile": str(profile_path),
-        "checks": checks,
-        "failures": failures,
-        "threshold": min_ratio,
-    }
+
+def audit_profile(profile_path: Path, min_ratio: float = 4.5, strict: bool = False) -> dict[str, Any]:
+    try:
+        result = check_profile(profile_path.read_text(encoding="utf-8-sig"), min_ratio, strict)
+    except (OSError, ValueError) as exc:
+        result = {"status": "FAIL", "error": str(exc), "failures": []}
+    return {"profile": str(profile_path), **result}
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Verify WCAG 2.x contrast for skins, palettes, pairs, or profiles.")
+    parser = argparse.ArgumentParser(description="Check diagram contrast or print a two-column Client Profile.")
     group = parser.add_mutually_exclusive_group(required=True)
-    group.add_argument("--matrix", action="store_true", help="Verify full 16 skins x 8 palettes x 8 swatches matrix")
-    group.add_argument("--pair", nargs=2, metavar=("FG_HEX", "BG_HEX"), help="Verify one foreground/background hex pair")
-    group.add_argument("--profile", type=Path, help="Verify light & dark role contrast in a Client Profile .md file")
-    parser.add_argument("--min-ratio", type=float, default=4.5, help="Minimum WCAG ratio (default: 4.5)")
-    parser.add_argument("--json", action="store_true", help="Emit JSON output")
+    group.add_argument("--matrix", action="store_true", help="Check wells, cards, badges and chrome")
+    group.add_argument("--pair", nargs=2, metavar=("FG", "BG"), help="Hex or rgba() foreground on opaque background")
+    group.add_argument("--profile", type=Path, help="Check a Client Profile Markdown file")
+    group.add_argument("--export-profile", nargs=2, metavar=("THEME", "PALETTE"), help="Write verified Markdown to stdout")
+    parser.add_argument("--strict-profile", action="store_true", help="Require the complete export schema with --profile")
+    parser.add_argument("--series", help="Use series 1..8 as export accent")
+    parser.add_argument("--date", help="Export date (YYYY-MM-DD, default UTC today)")
+    parser.add_argument("--min-ratio", default=4.5)
+    parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
-
-    if args.matrix:
-        result = audit_matrix(args.min_ratio)
-    elif args.pair:
-        fg, bg = args.pair
-        ratio = contrast_ratio(fg, bg)
-        result = {
-            "status": "OK" if ratio >= args.min_ratio else "FAIL",
-            "fg": fg,
-            "bg": bg,
-            "ratio": round(ratio, 2),
-            "threshold": args.min_ratio,
-        }
-    else:
-        if not args.profile.is_file():
-            print(f"Profile not found: {args.profile}", file=sys.stderr)
-            return 2
-        result = audit_profile(args.profile, args.min_ratio)
+    try:
+        threshold = float(args.min_ratio)
+        if not 1 <= threshold <= 21:
+            raise ValueError("--min-ratio must be finite and in [1, 21]")
+        if args.strict_profile and not args.profile:
+            raise ValueError("--strict-profile requires --profile")
+        if not args.export_profile and (args.series is not None or args.date is not None):
+            raise ValueError("--series and --date require --export-profile")
+        if args.matrix:
+            result = audit_matrix(threshold)
+        elif args.pair:
+            fg, bg = args.pair
+            ratio = contrast_ratio(fg, bg)
+            result = {"status": "OK" if ratio >= threshold else "FAIL", "fg": fg, "bg": bg,
+                      "ratio": round(ratio, 5), "threshold": threshold}
+        elif args.profile:
+            result = audit_profile(args.profile, threshold, args.strict_profile)
+        else:
+            theme, palette = args.export_profile
+            if theme not in THEMES or palette not in PALETTES:
+                raise ValueError("Unknown theme or palette key")
+            series = int(args.series) if args.series is not None else None
+            if series is not None and not 1 <= series <= 8:
+                raise ValueError("--series must be in [1, 8]")
+            day = args.date if args.date is not None else datetime.now(timezone.utc).date().isoformat()
+            markdown = render_profile(theme, palette, series, day)
+            result = check_profile(markdown, threshold, strict=True)
+            if result["status"] == "OK":
+                result["markdown"] = markdown
+    except (KeyError, ValueError) as exc:
+        result = {"status": "FAIL", "error": str(exc)}
 
     if args.json:
-        print(json.dumps(result, ensure_ascii=False, indent=2))
+        print(json.dumps(result, indent=2))
+    elif "error" in result:
+        print(result["error"], file=sys.stderr)
+    elif "markdown" in result:
+        sys.stdout.reconfigure(encoding="utf-8")
+        print(result["markdown"], end="")
+    elif args.matrix:
+        print(f"{result['status']} contrast matrix: {result['palette_pairs_checked']} palette pairs, "
+              f"{result['total_checks']} total checks, min {result['min_ratio']:.5f}:1 "
+              f"(threshold {threshold:g}:1, {len(result['failures'])} failure(s))")
+    elif args.pair:
+        print(f"{result['status']} pair {fg} on {bg}: {ratio:.5f}:1 (min {threshold:g}:1)")
     else:
-        if args.matrix:
-            print(
-                f"{result['status']} contrast matrix: {result['palette_pairs_checked']} palette pairs + "
-                f"{result['role_checks']} role checks, min {result['min_ratio']:.2f}:1 "
-                f"(threshold {result['threshold']:.1f}:1, {len(result['failures'])} failure(s))"
-            )
-        elif args.pair:
-            print(f"{result['status']} pair {result['fg']} on {result['bg']}: {result['ratio']:.2f}:1 (min {result['threshold']:.1f}:1)")
-        else:
-            print(
-                f"{result['status']} profile {result.get('profile')}: "
-                f"{len(result.get('checks', []))} checks, {len(result.get('failures', []))} failure(s)"
-            )
+        print(f"{result['status']} profile: {len(result['checks'])} checks, complete={result['complete']}, "
+              f"{len(result['failures'])} failure(s)")
+    if not args.json:
+        for failure in result.get("failures", [])[:10]:
+            print(failure, file=sys.stderr)
     return 0 if result["status"] == "OK" else 1
 
 
