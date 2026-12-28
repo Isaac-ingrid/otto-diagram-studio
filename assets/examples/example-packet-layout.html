@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where the event payload begins · Packet layout</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #2d3142; background: #f5f5f5; font: 15px/1.5 system-ui, sans-serif; }
+    main { max-width: 1196px; margin: auto; padding: clamp(20px, 4vw, 48px); }
+    header, footer { display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+    header { padding-bottom: 21px; border-bottom: 1px solid #c6cbd3; }
+    h1 { font: 400 clamp(29px, 3.4vw, 44px)/1.09 Georgia, serif; letter-spacing: -.025em; margin: 10px 0; }
+    p { margin: 0; color: #4f5d75; max-width: 78ch; }
+    .mono, small { font-family: ui-monospace, Consolas, monospace; }
+    small { text-transform: uppercase; font-size: 12px; letter-spacing: .105em; color: #4f5d75; }
+    b { color: #bf4520; margin-right: 12px; }
+    aside { white-space: nowrap; text-align: right; }
+    strong { display: block; font: 400 36px/1.25 Georgia, serif; color: #bf4520; }
+    .diagram-container { overflow-x: auto; margin: 14px 0; }
+    svg { display: block; width: 100%; min-width: 1040px; height: auto; stroke-linejoin: round; }
+    footer { border-top: 1px solid #c6cbd3; padding-top: 16px; align-items: baseline; font-size: 13px; }
+    footer p + p { text-align: right; }
+    @media (max-width: 760px) {
+      header, footer { display: grid; gap: 12px; }
+      aside, footer p + p { text-align: left; }
+      strong { display: inline; font-size: 24px; margin-right: 10px; }
+    }
+    @media print {
+      @page { size: landscape; margin: 12mm; }
+      main { padding: 0; break-inside: avoid; }
+      header { padding-bottom: 10px; }
+      h1 { font-size: 30px; margin: 4px 0; }
+      .diagram-container { margin: 8px 0; overflow: visible; }
+      footer { padding-top: 8px; }
+      svg { min-width: 0; max-height: 57vh; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <small><b>57</b>Packet layout · Field notes</small>
+        <h1>Where the event payload begins</h1>
+        <p>A telemetry gateway reads four big-endian words before allocating space for an event. The length field excludes the header.</p>
+      </div>
+      <aside><strong>16 B</strong><small>fixed header</small></aside>
+    </header>
+    <div class="diagram-container" tabindex="0" role="region" aria-label="Packet layout diagram">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 460" role="img" aria-labelledby="packet-layout-title packet-layout-desc">
+        <title id="packet-layout-title">Where the event payload begins</title>
+        <desc id="packet-layout-desc">A 32-bit ruler shows a four-bit version, four flags, eight-bit event type and sixteen-bit length. Each subsequent row is a 32-bit field. Byte 16 starts the payload.</desc>
+        <text x="26" y="40" text-anchor="start" font-size="12" font-weight="600" fill="#4f5d75" class="mono">OFFSET</text>
+        <rect x="116" y="17" width="240" height="33" rx="0" fill="#e8ebee" stroke="#f5f5f5" stroke-width="1"/>
+        <text x="236" y="38" text-anchor="middle" font-size="12" font-weight="600" fill="#4f5d75" class="mono">BYTE +0</text>
+        <rect x="356" y="17" width="240" height="33" rx="0" fill="#e8ebee" stroke="#f5f5f5" stroke-width="1"/>
+        <text x="476" y="38" text-anchor="middle" font-size="12" font-weight="600" fill="#4f5d75" class="mono">BYTE +1</text>
+        <rect x="596" y="17" width="240" height="33" rx="0" fill="#e8ebee" stroke="#f5f5f5" stroke-width="1"/>
+        <text x="716" y="38" text-anchor="middle" font-size="12" font-weight="600" fill="#4f5d75" class="mono">BYTE +2</text>
+        <rect x="836" y="17" width="240" height="33" rx="0" fill="#e8ebee" stroke="#f5f5f5" stroke-width="1"/>
+        <text x="956" y="38" text-anchor="middle" font-size="12" font-weight="600" fill="#4f5d75" class="mono">BYTE +3</text>
+        <text x="131" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#2d3142" class="mono">0</text>
+        <path d="M116 84 L116 96" stroke="#4f5d75" stroke-width="1" fill="none"/>
+        <text x="161" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#2d3142" class="mono">1</text>
+        <path d="M146 84 L146 96" stroke="#c6cbd3" stroke-width="1" fill="none"/>
+        <text x="191" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#2d3142" class="mono">2</text>
+        <path d="M176 84 L176 96" stroke="#c6cbd3" stroke-width="1" fill="none"/>
+        <text x="221" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#2d3142" class="mono">3</text>
+        <path d="M206 84 L206 96" stroke="#c6cbd3" stroke-width="1" fill="none"/>
+        <text x="251" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#2d3142" class="mono">4</text>
+        <path d="M236 84 L236 96" stroke="#c6cbd3" stroke-width="1" fill="none"/>
+        <text x="281" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#2d3142" class="mono">5</text>
+        <path d="M266 84 L266 96" stroke="#c6cbd3" stroke-width="1" fill="none"/>
+        <text x="311" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#2d3142" class="mono">6</text>
+        <path d="M296 84 L296 96" stroke="#c6cbd3" stroke-width="1" fill="none"/>
+        <text x="341" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#2d3142" class="mono">7</text>
+        <path d="M326 84 L326 96" stroke="#c6cbd3" stroke-width="1" fill="none"/>
+        <text x="371" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#2d3142" class="mono">8</text>
+        <path d="M356 84 L356 96" stroke="#4f5d75" stroke-width="1" fill="none"/>
+        <text x="401" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#2d3142" class="mono">9</text>
+        <path d="M386 84 L386 96" stroke="#c6cbd3" stroke-width="1" fill="none"/>
+        <text x="431" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#2d3142" class="mono">10</text>
+        <path d="M416 84 L416 96" stroke="#c6cbd3" stroke-width="1" fill="none"/>
+        <text x="461" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#2d3142" class="mono">11</text>
+        <path d="M446 84 L446 96" stroke="#c6cbd3" stroke-width="1" fill="none"/>
+        <text x="491" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#2d3142" class="mono">12</text>
+        <path d="M476 84 L476 96" stroke="#c6cbd3" stroke-width="1" fill="none"/>
+        <text x="521" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#2d3142" class="mono">13</text>
+        <path d="M506 84 L506 96" stroke="#c6cbd3" stroke-width="1" fill="none"/>
+        <text x="551" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#2d3142" class="mono">14</text>
+        <path d="M536 84 L536 96" stroke="#c6cbd3" stroke-width="1" fill="none"/>
+        <text x="581" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#2d3142" class="mono">15</text>
+        <path d="M566 84 L566 96" stroke="#c6cbd3" stroke-width="1" fill="none"/>
+        <text x="611" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#2d3142" class="mono">16</text>
+        <path d="M596 84 L596 96" stroke="#4f5d75" stroke-width="1" fill="none"/>
+        <text x="641" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#2d3142" class="mono">17</text>
+        <path d="M626 84 L626 96" stroke="#c6cbd3" stroke-width="1" fill="none"/>
+        <text x="671" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#2d3142" class="mono">18</text>
+        <path d="M656 84 L656 96" stroke="#c6cbd3" stroke-width="1" fill="none"/>
+        <text x="701" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#2d3142" class="mono">19</text>
+        <path d="M686 84 L686 96" stroke="#c6cbd3" stroke-width="1" fill="none"/>
+        <text x="731" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#2d3142" class="mono">20</text>
+        <path d="M716 84 L716 96" stroke="#c6cbd3" stroke-width="1" fill="none"/>
+        <text x="761" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#2d3142" class="mono">21</text>
+        <path d="M746 84 L746 96" stroke="#c6cbd3" stroke-width="1" fill="none"/>
+        <text x="791" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#2d3142" class="mono">22</text>
+        <path d="M776 84 L776 96" stroke="#c6cbd3" stroke-width="1" fill="none"/>
+        <text x="821" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#2d3142" class="mono">23</text>
+        <path d="M806 84 L806 96" stroke="#c6cbd3" stroke-width="1" fill="none"/>
+        <text x="851" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#2d3142" class="mono">24</text>
+        <path d="M836 84 L836 96" stroke="#4f5d75" stroke-width="1" fill="none"/>
+        <text x="881" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#2d3142" class="mono">25</text>
+        <path d="M866 84 L866 96" stroke="#c6cbd3" stroke-width="1" fill="none"/>
+        <text x="911" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#2d3142" class="mono">26</text>
+        <path d="M896 84 L896 96" stroke="#c6cbd3" stroke-width="1" fill="none"/>
+        <text x="941" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#2d3142" class="mono">27</text>
+        <path d="M926 84 L926 96" stroke="#c6cbd3" stroke-width="1" fill="none"/>
+        <text x="971" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#2d3142" class="mono">28</text>
+        <path d="M956 84 L956 96" stroke="#c6cbd3" stroke-width="1" fill="none"/>
+        <text x="1001" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#2d3142" class="mono">29</text>
+        <path d="M986 84 L986 96" stroke="#c6cbd3" stroke-width="1" fill="none"/>
+        <text x="1031" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#2d3142" class="mono">30</text>
+        <path d="M1016 84 L1016 96" stroke="#c6cbd3" stroke-width="1" fill="none"/>
+        <text x="1061" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#2d3142" class="mono">31</text>
+        <path d="M1046 84 L1046 96" stroke="#c6cbd3" stroke-width="1" fill="none"/>
+        <path d="M1076 84 L1076 96" stroke="#4f5d75" stroke-width="1.5" fill="none"/>
+        <text x="27" y="129" text-anchor="start" font-size="12" font-weight="600" fill="#4f5d75" class="mono">+00 B</text>
+        <g class="node">
+          <rect x="116" y="96" width="120" height="56" rx="0" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+          <text x="176" y="120" text-anchor="middle" font-size="16" font-weight="650" fill="#2d3142">Version</text>
+          <text x="176" y="139" text-anchor="middle" font-size="11" font-weight="600" fill="#4f5d75" class="mono">4 bits</text>
+        </g>
+        <g class="node">
+          <rect x="236" y="96" width="120" height="56" rx="0" fill="#fff2eb" stroke="#4f5d75" stroke-width="1.2"/>
+          <text x="296" y="120" text-anchor="middle" font-size="16" font-weight="650" fill="#bf4520">Flags</text>
+          <text x="296" y="139" text-anchor="middle" font-size="11" font-weight="600" fill="#4f5d75" class="mono">4 bits</text>
+        </g>
+        <g class="node">
+          <rect x="356" y="96" width="240" height="56" rx="0" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+          <text x="476" y="120" text-anchor="middle" font-size="16" font-weight="650" fill="#2d3142">Event type</text>
+          <text x="476" y="139" text-anchor="middle" font-size="11" font-weight="600" fill="#4f5d75" class="mono">8 bits</text>
+        </g>
+        <g class="node">
+          <rect x="596" y="96" width="480" height="56" rx="0" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+          <text x="836" y="120" text-anchor="middle" font-size="16" font-weight="650" fill="#2d3142">Payload length</text>
+          <text x="836" y="139" text-anchor="middle" font-size="11" font-weight="600" fill="#4f5d75" class="mono">16 bits</text>
+        </g>
+        <text x="27" y="185" text-anchor="start" font-size="12" font-weight="600" fill="#4f5d75" class="mono">+04 B</text>
+        <g class="node">
+          <rect x="116" y="152" width="960" height="56" rx="0" fill="#eef0f2" stroke="#4f5d75" stroke-width="1.2"/>
+          <text x="596" y="176" text-anchor="middle" font-size="16" font-weight="650" fill="#2d3142">Stream identifier</text>
+          <text x="596" y="195" text-anchor="middle" font-size="11" font-weight="600" fill="#4f5d75" class="mono">32 bits</text>
+        </g>
+        <text x="27" y="241" text-anchor="start" font-size="12" font-weight="600" fill="#4f5d75" class="mono">+08 B</text>
+        <g class="node">
+          <rect x="116" y="208" width="960" height="56" rx="0" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+          <text x="596" y="232" text-anchor="middle" font-size="16" font-weight="650" fill="#2d3142">Sequence number</text>
+          <text x="596" y="251" text-anchor="middle" font-size="11" font-weight="600" fill="#4f5d75" class="mono">32 bits</text>
+        </g>
+        <text x="27" y="297" text-anchor="start" font-size="12" font-weight="600" fill="#4f5d75" class="mono">+12 B</text>
+        <g class="node">
+          <rect x="116" y="264" width="960" height="56" rx="0" fill="#eef0f2" stroke="#4f5d75" stroke-width="1.2"/>
+          <text x="596" y="288" text-anchor="middle" font-size="16" font-weight="650" fill="#2d3142">Unix time in seconds</text>
+          <text x="596" y="307" text-anchor="middle" font-size="11" font-weight="600" fill="#4f5d75" class="mono">32 bits</text>
+        </g>
+
+        <!-- Flag detail -->
+        <path d="M296 340 V351 H116" stroke="#4f5d75" stroke-width="1" fill="none" stroke-dasharray="3 4"/>
+        <text x="27" y="355" text-anchor="start" font-size="12" font-weight="600" fill="#4f5d75" class="mono">DETAIL</text>
+        <text x="316" y="355" text-anchor="start" font-size="12" font-weight="600" fill="#bf4520" class="mono">FIRST WORD   /   BITS 4–7</text>
+        <rect x="116" y="376" width="240" height="52" rx="0" fill="#fff2eb" stroke="#c6cbd3" stroke-width="1"/>
+        <text x="134" y="407" text-anchor="start" font-size="12" font-weight="600" fill="#bf4520" class="mono">04</text>
+        <text x="248" y="407" text-anchor="middle" font-size="15" font-weight="600" fill="#2d3142">ACK requested</text>
+        <rect x="356" y="376" width="240" height="52" rx="0" fill="#ffffff" stroke="#c6cbd3" stroke-width="1"/>
+        <text x="374" y="407" text-anchor="start" font-size="12" font-weight="600" fill="#4f5d75" class="mono">05</text>
+        <text x="488" y="407" text-anchor="middle" font-size="15" font-weight="600" fill="#2d3142">End of batch</text>
+        <rect x="596" y="376" width="240" height="52" rx="0" fill="#ffffff" stroke="#c6cbd3" stroke-width="1"/>
+        <text x="614" y="407" text-anchor="start" font-size="12" font-weight="600" fill="#4f5d75" class="mono">06</text>
+        <text x="728" y="407" text-anchor="middle" font-size="15" font-weight="600" fill="#2d3142">Compressed</text>
+        <rect x="836" y="376" width="240" height="52" rx="0" fill="#ffffff" stroke="#c6cbd3" stroke-width="1"/>
+        <text x="854" y="407" text-anchor="start" font-size="12" font-weight="600" fill="#4f5d75" class="mono">07</text>
+        <text x="968" y="407" text-anchor="middle" font-size="15" font-weight="600" fill="#2d3142">Reserved = 0</text>
+      </svg>
+    </div>
+    <footer>
+      <p>Bits run from the most significant bit on the left. Offsets are relative to the start of the frame.</p>
+      <p>Example event format v2   /   Unused bits are zero.</p>
+    </footer>
+  </main>
+</body>
+</html>

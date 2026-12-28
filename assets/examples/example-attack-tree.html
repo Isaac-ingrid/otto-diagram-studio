@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Who can read a private report? · Attack tree</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #2d3142; background: #f5f5f5; font: 15px/1.5 system-ui, sans-serif; }
+    main { max-width: 1196px; margin: auto; padding: clamp(20px, 4vw, 48px); }
+    header, footer { display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+    header { padding-bottom: 21px; border-bottom: 1px solid #c6cbd3; }
+    h1 { font: 400 clamp(29px, 3.4vw, 44px)/1.09 Georgia, serif; letter-spacing: -.025em; margin: 10px 0; }
+    p { margin: 0; color: #4f5d75; max-width: 78ch; }
+    .mono, small { font-family: ui-monospace, Consolas, monospace; }
+    small { text-transform: uppercase; font-size: 12px; letter-spacing: .105em; color: #4f5d75; }
+    b { color: #bf4520; margin-right: 12px; }
+    aside { white-space: nowrap; text-align: right; }
+    strong { display: block; font: 400 36px/1.25 Georgia, serif; color: #bf4520; }
+    .diagram-container { overflow-x: auto; margin: 14px 0; }
+    svg { display: block; width: 100%; min-width: 1040px; height: auto; stroke-linejoin: round; }
+    footer { border-top: 1px solid #c6cbd3; padding-top: 16px; align-items: baseline; font-size: 13px; }
+    footer p + p { text-align: right; }
+    @media (max-width: 760px) {
+      header, footer { display: grid; gap: 12px; }
+      aside, footer p + p { text-align: left; }
+      strong { display: inline; font-size: 24px; margin-right: 10px; }
+    }
+    @media print {
+      @page { size: landscape; margin: 12mm; }
+      main { padding: 0; break-inside: avoid; }
+      header { padding-bottom: 10px; }
+      h1 { font-size: 30px; margin: 4px 0; }
+      .diagram-container { margin: 8px 0; overflow: visible; }
+      footer { padding-top: 8px; }
+      svg { min-width: 0; max-height: 57vh; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <small><b>61</b>Attack tree · Field notes</small>
+        <h1>Who can read a private report?</h1>
+        <p>Two sharing policies can widen the audience. The workspace path needs both a group grant and an active guest membership.</p>
+      </div>
+      <aside><strong>2</strong><small>risk paths</small></aside>
+    </header>
+    <div class="diagram-container" tabindex="0" role="region" aria-label="Attack tree diagram">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 474" role="img" aria-labelledby="attack-tree-title attack-tree-desc">
+        <title id="attack-tree-title">Who can read a private report?</title>
+        <desc id="attack-tree-desc">A public link alone or the combination of a group grant and a guest member can expose the report. Each leaf has a preventive control.</desc>
+        <defs>
+          <marker id="head-4f5d75" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#4f5d75"/></marker>
+          <marker id="head-2d3142" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#2d3142"/></marker>
+        </defs>
+        <text x="25" y="33" text-anchor="start" font-size="12" font-weight="600" fill="#4f5d75" class="mono">ASSET   /   PRIVATE REPORT</text>
+        <text x="1075" y="33" text-anchor="end" font-size="12" font-weight="600" fill="#4f5d75" class="mono">REVIEW   /   SHARING POLICY</text>
+        <g class="node">
+          <rect x="359" y="12" width="382" height="60" rx="8" fill="#fff2eb" stroke="#bf4520" stroke-width="1.7"/>
+          <text x="550.0" y="38.0" text-anchor="middle" font-size="16" font-weight="650" fill="#bf4520">Report visible outside its team</text>
+          <text x="550.0" y="59.0" text-anchor="middle" font-size="13" font-weight="450" fill="#4f5d75">Confidentiality risk</text>
+        </g>
+        <path d="M550 72 L550 87" stroke="#4f5d75" stroke-width="1.5" fill="none"/>
+        <circle cx="550" cy="108" r="21" fill="#2d3142" stroke="none" stroke-width="1"/>
+        <text x="550" y="113" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">OR</text>
+        <path d="M550 129 V143 H199 V183" stroke="#2d3142" stroke-width="1.6" fill="none" marker-end="url(#head-2d3142)"/>
+        <rect x="381" y="156" width="700" height="234" rx="12" fill="#edf0f3" stroke="#8f99aa" stroke-width="1.1" stroke-dasharray="6 5"/>
+        <path d="M550 143 H718 V183" stroke="#2d3142" stroke-width="1.6" fill="none" marker-end="url(#head-2d3142)"/>
+        <text x="400" y="183" text-anchor="start" font-size="12" font-weight="600" fill="#4f5d75" class="mono">TRUST BOUNDARY    /    WORKSPACE</text>
+        <g class="node">
+          <rect x="614" y="184" width="208" height="58" rx="8" fill="#ffffff" stroke="#2d3142" stroke-width="1.1"/>
+          <text x="718.0" y="209.0" text-anchor="middle" font-size="16" font-weight="650" fill="#2d3142">Group access</text>
+          <text x="718.0" y="230.0" text-anchor="middle" font-size="13" font-weight="450" fill="#4f5d75">Both conditions</text>
+        </g>
+        <path d="M718 242 L718 245" stroke="#4f5d75" stroke-width="1.5" fill="none"/>
+        <circle cx="718" cy="265" r="20" fill="#2d3142" stroke="none" stroke-width="1"/>
+        <text x="718" y="270" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">AND</text>
+        <path d="M718 285 V296 H551 V315" stroke="#2d3142" stroke-width="1.4" fill="none" marker-end="url(#head-2d3142)"/>
+        <path d="M718 296 H888 V315" stroke="#2d3142" stroke-width="1.4" fill="none" marker-end="url(#head-2d3142)"/>
+        <g class="node">
+          <rect x="50" y="184" width="298" height="58" rx="8" fill="#ffffff" stroke="#2d3142" stroke-width="1.1"/>
+          <text x="199.0" y="209.0" text-anchor="middle" font-size="16" font-weight="650" fill="#2d3142">Public share</text>
+          <text x="199.0" y="230.0" text-anchor="middle" font-size="13" font-weight="450" fill="#4f5d75">No membership required</text>
+        </g>
+        <path d="M199 242 L199 315" stroke="#4f5d75" stroke-width="1.65" fill="none" marker-end="url(#head-4f5d75)"/>
+        <g class="node">
+          <rect x="62" y="316" width="274" height="44" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.1"/>
+          <text x="199.0" y="343.0" text-anchor="middle" font-size="15" font-weight="650" fill="#2d3142">Anyone-link enabled</text>
+        </g>
+        <path d="M199 360 L199 397" stroke="#2e5aa8" stroke-width="1.4" fill="none" stroke-dasharray="4 4"/>
+        <rect x="78" y="395" width="242" height="4" rx="0" fill="#2e5aa8" stroke="none" stroke-width="1"/>
+        <text x="199" y="423" text-anchor="middle" font-size="11" font-weight="600" fill="#2e5aa8" class="mono">CONTROL</text>
+        <text x="199" y="446" text-anchor="middle" font-size="15" font-weight="600" fill="#2d3142">Restrict link audience</text>
+        <g class="node">
+          <rect x="414" y="316" width="274" height="44" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.1"/>
+          <text x="551.0" y="343.0" text-anchor="middle" font-size="15" font-weight="650" fill="#2d3142">Report shared to group</text>
+        </g>
+        <path d="M551 360 L551 397" stroke="#2e5aa8" stroke-width="1.4" fill="none" stroke-dasharray="4 4"/>
+        <rect x="430" y="395" width="242" height="4" rx="0" fill="#2e5aa8" stroke="none" stroke-width="1"/>
+        <text x="551" y="423" text-anchor="middle" font-size="11" font-weight="600" fill="#2e5aa8" class="mono">CONTROL</text>
+        <text x="551" y="446" text-anchor="middle" font-size="15" font-weight="600" fill="#2d3142">Require owner review</text>
+        <g class="node">
+          <rect x="751" y="316" width="274" height="44" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.1"/>
+          <text x="888.0" y="343.0" text-anchor="middle" font-size="15" font-weight="650" fill="#2d3142">Guest in group</text>
+        </g>
+        <path d="M888 360 L888 397" stroke="#2e5aa8" stroke-width="1.4" fill="none" stroke-dasharray="4 4"/>
+        <rect x="767" y="395" width="242" height="4" rx="0" fill="#2e5aa8" stroke="none" stroke-width="1"/>
+        <text x="888" y="423" text-anchor="middle" font-size="11" font-weight="600" fill="#2e5aa8" class="mono">CONTROL</text>
+        <text x="888" y="446" text-anchor="middle" font-size="15" font-weight="600" fill="#2d3142">Expire guest access</text>
+      </svg>
+    </div>
+    <footer>
+      <p>OR requires any child. AND requires every child. The dashed enclosure marks the workspace boundary.</p>
+      <p>Review scope   /   Permissions and guest lifecycle.</p>
+    </footer>
+  </main>
+</body>
+</html>

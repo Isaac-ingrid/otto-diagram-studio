@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What makes a first session useful? · Mind map</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #2d3142; background: #f5f5f5; font: 15px/1.5 system-ui, sans-serif; }
+    main { max-width: 1196px; margin: auto; padding: clamp(20px, 4vw, 48px); }
+    header, footer { display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+    header { padding-bottom: 21px; border-bottom: 1px solid #c6cbd3; }
+    h1 { font: 400 clamp(29px, 3.4vw, 44px)/1.09 Georgia, serif; letter-spacing: -.025em; margin: 10px 0; }
+    p { margin: 0; color: #4f5d75; max-width: 78ch; }
+    .mono, small { font-family: ui-monospace, Consolas, monospace; }
+    small { text-transform: uppercase; font-size: 12px; letter-spacing: .105em; color: #4f5d75; }
+    b { color: #bf4520; margin-right: 12px; }
+    aside { white-space: nowrap; text-align: right; }
+    strong { display: block; font: 400 36px/1.25 Georgia, serif; color: #bf4520; }
+    .diagram-container { overflow-x: auto; margin: 14px 0; }
+    svg { display: block; width: 100%; min-width: 1040px; height: auto; stroke-linejoin: round; }
+    footer { border-top: 1px solid #c6cbd3; padding-top: 16px; align-items: baseline; font-size: 13px; }
+    footer p + p { text-align: right; }
+    @media (max-width: 760px) {
+      header, footer { display: grid; gap: 12px; }
+      aside, footer p + p { text-align: left; }
+      strong { display: inline; font-size: 24px; margin-right: 10px; }
+    }
+    @media print {
+      @page { size: landscape; margin: 12mm; }
+      main { padding: 0; break-inside: avoid; }
+      header { padding-bottom: 10px; }
+      h1 { font-size: 30px; margin: 4px 0; }
+      .diagram-container { margin: 8px 0; overflow: visible; }
+      footer { padding-top: 8px; }
+      svg { min-width: 0; max-height: 57vh; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <small><b>63</b>Mind map · Field notes</small>
+        <h1>What makes a first session useful?</h1>
+        <p>A product team maps onboarding ideas around a single goal. Each branch pairs a customer need with two things to try or observe.</p>
+      </div>
+      <aside><strong>6</strong><small>research themes</small></aside>
+    </header>
+    <div class="diagram-container" tabindex="0" role="region" aria-label="Mind map diagram">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 470" role="img" aria-labelledby="mind-map-title mind-map-desc">
+        <title id="mind-map-title">What makes a first session useful?</title>
+        <desc id="mind-map-desc">The central aim is first value within ten minutes. Discovery, connection and trust branch left. Creation, sharing and measurement branch right.</desc>
+        <circle cx="550" cy="237" r="106" fill="#eeeae8" stroke="none" stroke-width="1"/>
+        <circle cx="550" cy="237" r="90" fill="#fff2eb" stroke="#bf4520" stroke-width="1.8"/>
+        <text x="550" y="204" text-anchor="middle" font-size="12" font-weight="600" fill="#bf4520" class="mono">PRODUCT</text>
+        <text x="550" y="237" text-anchor="middle" font-size="22" font-weight="650" fill="#2d3142">First value</text>
+        <text x="550" y="262" text-anchor="middle" font-size="17" font-weight="500" fill="#2d3142">in ten minutes</text>
+        <path d="M473 189 C414 189 428 88 350 88 H248" stroke="#4f5d75" stroke-width="4" fill="none"/>
+        <text x="308" y="72" text-anchor="middle" font-size="19" font-weight="650" fill="#2d3142">Discover</text>
+        <circle cx="248" cy="88" r="5" fill="#4f5d75" stroke="none" stroke-width="1"/>
+        <path d="M248 88 C215 88 225 55 198 55 H36" stroke="#4f5d75" stroke-width="1.45" fill="none"/>
+        <text x="194" y="45" text-anchor="end" font-size="15" font-weight="500" fill="#2d3142">Sample projects</text>
+        <path d="M248 88 C215 88 225 124 198 124 H36" stroke="#4f5d75" stroke-width="1.45" fill="none"/>
+        <text x="194" y="114" text-anchor="end" font-size="15" font-weight="500" fill="#2d3142">Role-based tour</text>
+        <path d="M459 237 C414 237 428 237 350 237 H248" stroke="#2e5aa8" stroke-width="4" fill="none"/>
+        <text x="308" y="221" text-anchor="middle" font-size="19" font-weight="650" fill="#2d3142">Connect</text>
+        <circle cx="248" cy="237" r="5" fill="#2e5aa8" stroke="none" stroke-width="1"/>
+        <path d="M248 237 C215 237 225 204 198 204 H36" stroke="#2e5aa8" stroke-width="1.45" fill="none"/>
+        <text x="194" y="194" text-anchor="end" font-size="15" font-weight="500" fill="#2d3142">Import a CSV</text>
+        <path d="M248 237 C215 237 225 273 198 273 H36" stroke="#2e5aa8" stroke-width="1.45" fill="none"/>
+        <text x="194" y="263" text-anchor="end" font-size="15" font-weight="500" fill="#2d3142">Try demo data</text>
+        <path d="M473 285 C414 285 428 386 350 386 H248" stroke="#4f5d75" stroke-width="4" fill="none"/>
+        <text x="308" y="370" text-anchor="middle" font-size="19" font-weight="650" fill="#2d3142">Trust</text>
+        <circle cx="248" cy="386" r="5" fill="#4f5d75" stroke="none" stroke-width="1"/>
+        <path d="M248 386 C215 386 225 353 198 353 H36" stroke="#4f5d75" stroke-width="1.45" fill="none"/>
+        <text x="194" y="343" text-anchor="end" font-size="15" font-weight="500" fill="#2d3142">Permission preview</text>
+        <path d="M248 386 C215 386 225 422 198 422 H36" stroke="#4f5d75" stroke-width="1.45" fill="none"/>
+        <text x="194" y="412" text-anchor="end" font-size="15" font-weight="500" fill="#2d3142">Undo changes</text>
+        <path d="M627 189 C686 189 672 88 750 88 H852" stroke="#4f5d75" stroke-width="4" fill="none"/>
+        <text x="792" y="72" text-anchor="middle" font-size="19" font-weight="650" fill="#2d3142">Create</text>
+        <circle cx="852" cy="88" r="5" fill="#4f5d75" stroke="none" stroke-width="1"/>
+        <path d="M852 88 C885 88 875 55 902 55 H1064" stroke="#4f5d75" stroke-width="1.45" fill="none"/>
+        <text x="906" y="45" text-anchor="start" font-size="15" font-weight="500" fill="#2d3142">First saved query</text>
+        <path d="M852 88 C885 88 875 124 902 124 H1064" stroke="#4f5d75" stroke-width="1.45" fill="none"/>
+        <text x="906" y="114" text-anchor="start" font-size="15" font-weight="500" fill="#2d3142">Visual editor</text>
+        <path d="M641 237 C686 237 672 237 750 237 H852" stroke="#2e5aa8" stroke-width="4" fill="none"/>
+        <text x="792" y="221" text-anchor="middle" font-size="19" font-weight="650" fill="#2d3142">Share</text>
+        <circle cx="852" cy="237" r="5" fill="#2e5aa8" stroke="none" stroke-width="1"/>
+        <path d="M852 237 C885 237 875 204 902 204 H1064" stroke="#2e5aa8" stroke-width="1.45" fill="none"/>
+        <text x="906" y="194" text-anchor="start" font-size="15" font-weight="500" fill="#2d3142">Invite a teammate</text>
+        <path d="M852 237 C885 237 875 273 902 273 H1064" stroke="#2e5aa8" stroke-width="1.45" fill="none"/>
+        <text x="906" y="263" text-anchor="start" font-size="15" font-weight="500" fill="#2d3142">Private link</text>
+        <path d="M627 285 C686 285 672 386 750 386 H852" stroke="#4f5d75" stroke-width="4" fill="none"/>
+        <text x="792" y="370" text-anchor="middle" font-size="19" font-weight="650" fill="#2d3142">Measure</text>
+        <circle cx="852" cy="386" r="5" fill="#4f5d75" stroke="none" stroke-width="1"/>
+        <path d="M852 386 C885 386 875 353 902 353 H1064" stroke="#4f5d75" stroke-width="1.45" fill="none"/>
+        <text x="906" y="343" text-anchor="start" font-size="15" font-weight="500" fill="#2d3142">Time to first result</text>
+        <path d="M852 386 C885 386 875 422 902 422 H1064" stroke="#4f5d75" stroke-width="1.45" fill="none"/>
+        <text x="906" y="412" text-anchor="start" font-size="15" font-weight="500" fill="#2d3142">Day 7 return</text>
+      </svg>
+    </div>
+    <footer>
+      <p>Read from the center outward. Branches group ideas and carry no timing or dependency meaning.</p>
+      <p>Workshop notes   /   Analytics onboarding</p>
+    </footer>
+  </main>
+</body>
+</html>

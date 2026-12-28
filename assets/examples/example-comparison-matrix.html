@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Choosing a store for the audit log · ADR comparison matrix</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #2d3142; background: #f5f5f5; font: 15px/1.5 system-ui, sans-serif; }
+    main { max-width: 1196px; margin: auto; padding: clamp(20px, 4vw, 48px); }
+    header, footer { display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+    header { padding-bottom: 21px; border-bottom: 1px solid #c6cbd3; }
+    h1 { font: 400 clamp(29px, 3.4vw, 44px)/1.09 Georgia, serif; letter-spacing: -.025em; margin: 10px 0; }
+    p { margin: 0; color: #4f5d75; max-width: 78ch; }
+    .mono, small { font-family: ui-monospace, Consolas, monospace; }
+    small { text-transform: uppercase; font-size: 12px; letter-spacing: .105em; color: #4f5d75; }
+    b { color: #bf4520; margin-right: 12px; }
+    aside { white-space: nowrap; text-align: right; }
+    strong { display: block; font: 400 36px/1.25 Georgia, serif; color: #bf4520; }
+    .diagram-container { overflow-x: auto; margin: 14px 0; }
+    svg { display: block; width: 100%; min-width: 1040px; height: auto; stroke-linejoin: round; }
+    footer { border-top: 1px solid #c6cbd3; padding-top: 16px; align-items: baseline; font-size: 13px; }
+    footer p + p { text-align: right; }
+    @media (max-width: 760px) {
+      header, footer { display: grid; gap: 12px; }
+      aside, footer p + p { text-align: left; }
+      strong { display: inline; font-size: 24px; margin-right: 10px; }
+    }
+    @media print {
+      @page { size: landscape; margin: 12mm; }
+      main { padding: 0; break-inside: avoid; }
+      header { padding-bottom: 10px; }
+      h1 { font-size: 30px; margin: 4px 0; }
+      .diagram-container { margin: 8px 0; overflow: visible; }
+      footer { padding-top: 8px; }
+      svg { min-width: 0; max-height: 57vh; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <small><b>68</b>ADR comparison matrix · Field notes</small>
+        <h1>Choosing a store for the audit log</h1>
+        <p>The operations team prioritizes recovery time over query flexibility. Managed SQL leads under the weights agreed for this workload.</p>
+      </div>
+      <aside><strong>4.20 / 5</strong><small>weighted fit</small></aside>
+    </header>
+    <div class="diagram-container" tabindex="0" role="region" aria-label="ADR comparison matrix diagram">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 480" role="img" aria-labelledby="comparison-matrix-title comparison-matrix-desc">
+        <title id="comparison-matrix-title">Choosing a store for the audit log</title>
+        <desc id="comparison-matrix-desc">Four weighted criteria compare object storage, managed SQL and self-hosted SQL. Managed SQL ranks first with 4.20, ahead of object storage at 3.55 and self-hosted SQL at 3.30.</desc>
+        <rect x="625" y="10" width="214" height="452" rx="11" fill="#fff2eb" stroke="#bf4520" stroke-width="1.6"/>
+        <text x="23" y="56" text-anchor="start" font-size="12" font-weight="600" fill="#4f5d75" class="mono">CRITERION</text>
+        <text x="317" y="56" text-anchor="middle" font-size="12" font-weight="600" fill="#4f5d75" class="mono">WEIGHT</text>
+        <text x="502" y="40" text-anchor="middle" font-size="12" font-weight="600" fill="#4f5d75" class="mono">OPTION 01</text>
+        <text x="502" y="73" text-anchor="middle" font-size="18" font-weight="650" fill="#2d3142">Object storage</text>
+        <text x="732" y="40" text-anchor="middle" font-size="12" font-weight="600" fill="#bf4520" class="mono">RECOMMENDED</text>
+        <text x="732" y="73" text-anchor="middle" font-size="18" font-weight="650" fill="#bf4520">Managed SQL</text>
+        <text x="962" y="40" text-anchor="middle" font-size="12" font-weight="600" fill="#4f5d75" class="mono">OPTION 03</text>
+        <text x="962" y="73" text-anchor="middle" font-size="18" font-weight="650" fill="#2d3142">Self-hosted SQL</text>
+        <path d="M22 100 L1075 100" stroke="#c6cbd3" stroke-width="1" fill="none"/>
+        <text x="22" y="140" text-anchor="start" font-size="17" font-weight="550" fill="#2d3142">Recovery time</text>
+        <text x="317" y="139" text-anchor="middle" font-size="15" font-weight="600" fill="#2d3142" class="mono">35%</text>
+        <circle cx="436" cy="134" r="6" fill="#4f5d75" stroke="#4f5d75" stroke-width="1.25"/>
+        <circle cx="457" cy="134" r="6" fill="#4f5d75" stroke="#4f5d75" stroke-width="1.25"/>
+        <circle cx="478" cy="134" r="6" fill="#4f5d75" stroke="#4f5d75" stroke-width="1.25"/>
+        <circle cx="499" cy="134" r="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.25"/>
+        <circle cx="520" cy="134" r="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.25"/>
+        <text x="562" y="140" text-anchor="middle" font-size="15" font-weight="600" fill="#2d3142">3/5</text>
+        <circle cx="666" cy="134" r="6" fill="#bf4520" stroke="#bf4520" stroke-width="1.25"/>
+        <circle cx="687" cy="134" r="6" fill="#bf4520" stroke="#bf4520" stroke-width="1.25"/>
+        <circle cx="708" cy="134" r="6" fill="#bf4520" stroke="#bf4520" stroke-width="1.25"/>
+        <circle cx="729" cy="134" r="6" fill="#bf4520" stroke="#bf4520" stroke-width="1.25"/>
+        <circle cx="750" cy="134" r="6" fill="#bf4520" stroke="#bf4520" stroke-width="1.25"/>
+        <text x="792" y="140" text-anchor="middle" font-size="15" font-weight="600" fill="#2d3142">5/5</text>
+        <circle cx="896" cy="134" r="6" fill="#4f5d75" stroke="#4f5d75" stroke-width="1.25"/>
+        <circle cx="917" cy="134" r="6" fill="#4f5d75" stroke="#4f5d75" stroke-width="1.25"/>
+        <circle cx="938" cy="134" r="6" fill="#4f5d75" stroke="#4f5d75" stroke-width="1.25"/>
+        <circle cx="959" cy="134" r="6" fill="#4f5d75" stroke="#4f5d75" stroke-width="1.25"/>
+        <circle cx="980" cy="134" r="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.25"/>
+        <text x="1022" y="140" text-anchor="middle" font-size="15" font-weight="600" fill="#2d3142">4/5</text>
+        <path d="M22 167 L1075 167" stroke="#c6cbd3" stroke-width="1" fill="none"/>
+        <text x="22" y="207" text-anchor="start" font-size="17" font-weight="550" fill="#2d3142">Operational effort</text>
+        <text x="317" y="206" text-anchor="middle" font-size="15" font-weight="600" fill="#2d3142" class="mono">30%</text>
+        <circle cx="436" cy="201" r="6" fill="#4f5d75" stroke="#4f5d75" stroke-width="1.25"/>
+        <circle cx="457" cy="201" r="6" fill="#4f5d75" stroke="#4f5d75" stroke-width="1.25"/>
+        <circle cx="478" cy="201" r="6" fill="#4f5d75" stroke="#4f5d75" stroke-width="1.25"/>
+        <circle cx="499" cy="201" r="6" fill="#4f5d75" stroke="#4f5d75" stroke-width="1.25"/>
+        <circle cx="520" cy="201" r="6" fill="#4f5d75" stroke="#4f5d75" stroke-width="1.25"/>
+        <text x="562" y="207" text-anchor="middle" font-size="15" font-weight="600" fill="#2d3142">5/5</text>
+        <circle cx="666" cy="201" r="6" fill="#bf4520" stroke="#bf4520" stroke-width="1.25"/>
+        <circle cx="687" cy="201" r="6" fill="#bf4520" stroke="#bf4520" stroke-width="1.25"/>
+        <circle cx="708" cy="201" r="6" fill="#bf4520" stroke="#bf4520" stroke-width="1.25"/>
+        <circle cx="729" cy="201" r="6" fill="#bf4520" stroke="#bf4520" stroke-width="1.25"/>
+        <circle cx="750" cy="201" r="6" fill="#f5f5f5" stroke="#bf4520" stroke-width="1.25"/>
+        <text x="792" y="207" text-anchor="middle" font-size="15" font-weight="600" fill="#2d3142">4/5</text>
+        <circle cx="896" cy="201" r="6" fill="#4f5d75" stroke="#4f5d75" stroke-width="1.25"/>
+        <circle cx="917" cy="201" r="6" fill="#4f5d75" stroke="#4f5d75" stroke-width="1.25"/>
+        <circle cx="938" cy="201" r="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.25"/>
+        <circle cx="959" cy="201" r="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.25"/>
+        <circle cx="980" cy="201" r="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.25"/>
+        <text x="1022" y="207" text-anchor="middle" font-size="15" font-weight="600" fill="#2d3142">2/5</text>
+        <path d="M22 234 L1075 234" stroke="#c6cbd3" stroke-width="1" fill="none"/>
+        <text x="22" y="274" text-anchor="start" font-size="17" font-weight="550" fill="#2d3142">Query flexibility</text>
+        <text x="317" y="273" text-anchor="middle" font-size="15" font-weight="600" fill="#2d3142" class="mono">20%</text>
+        <circle cx="436" cy="268" r="6" fill="#4f5d75" stroke="#4f5d75" stroke-width="1.25"/>
+        <circle cx="457" cy="268" r="6" fill="#4f5d75" stroke="#4f5d75" stroke-width="1.25"/>
+        <circle cx="478" cy="268" r="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.25"/>
+        <circle cx="499" cy="268" r="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.25"/>
+        <circle cx="520" cy="268" r="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.25"/>
+        <text x="562" y="274" text-anchor="middle" font-size="15" font-weight="600" fill="#2d3142">2/5</text>
+        <circle cx="666" cy="268" r="6" fill="#bf4520" stroke="#bf4520" stroke-width="1.25"/>
+        <circle cx="687" cy="268" r="6" fill="#bf4520" stroke="#bf4520" stroke-width="1.25"/>
+        <circle cx="708" cy="268" r="6" fill="#bf4520" stroke="#bf4520" stroke-width="1.25"/>
+        <circle cx="729" cy="268" r="6" fill="#bf4520" stroke="#bf4520" stroke-width="1.25"/>
+        <circle cx="750" cy="268" r="6" fill="#f5f5f5" stroke="#bf4520" stroke-width="1.25"/>
+        <text x="792" y="274" text-anchor="middle" font-size="15" font-weight="600" fill="#2d3142">4/5</text>
+        <circle cx="896" cy="268" r="6" fill="#4f5d75" stroke="#4f5d75" stroke-width="1.25"/>
+        <circle cx="917" cy="268" r="6" fill="#4f5d75" stroke="#4f5d75" stroke-width="1.25"/>
+        <circle cx="938" cy="268" r="6" fill="#4f5d75" stroke="#4f5d75" stroke-width="1.25"/>
+        <circle cx="959" cy="268" r="6" fill="#4f5d75" stroke="#4f5d75" stroke-width="1.25"/>
+        <circle cx="980" cy="268" r="6" fill="#4f5d75" stroke="#4f5d75" stroke-width="1.25"/>
+        <text x="1022" y="274" text-anchor="middle" font-size="15" font-weight="600" fill="#2d3142">5/5</text>
+        <path d="M22 301 L1075 301" stroke="#c6cbd3" stroke-width="1" fill="none"/>
+        <text x="22" y="341" text-anchor="start" font-size="17" font-weight="550" fill="#2d3142">Cost predictability</text>
+        <text x="317" y="340" text-anchor="middle" font-size="15" font-weight="600" fill="#2d3142" class="mono">15%</text>
+        <circle cx="436" cy="335" r="6" fill="#4f5d75" stroke="#4f5d75" stroke-width="1.25"/>
+        <circle cx="457" cy="335" r="6" fill="#4f5d75" stroke="#4f5d75" stroke-width="1.25"/>
+        <circle cx="478" cy="335" r="6" fill="#4f5d75" stroke="#4f5d75" stroke-width="1.25"/>
+        <circle cx="499" cy="335" r="6" fill="#4f5d75" stroke="#4f5d75" stroke-width="1.25"/>
+        <circle cx="520" cy="335" r="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.25"/>
+        <text x="562" y="341" text-anchor="middle" font-size="15" font-weight="600" fill="#2d3142">4/5</text>
+        <circle cx="666" cy="335" r="6" fill="#bf4520" stroke="#bf4520" stroke-width="1.25"/>
+        <circle cx="687" cy="335" r="6" fill="#bf4520" stroke="#bf4520" stroke-width="1.25"/>
+        <circle cx="708" cy="335" r="6" fill="#bf4520" stroke="#bf4520" stroke-width="1.25"/>
+        <circle cx="729" cy="335" r="6" fill="#f5f5f5" stroke="#bf4520" stroke-width="1.25"/>
+        <circle cx="750" cy="335" r="6" fill="#f5f5f5" stroke="#bf4520" stroke-width="1.25"/>
+        <text x="792" y="341" text-anchor="middle" font-size="15" font-weight="600" fill="#2d3142">3/5</text>
+        <circle cx="896" cy="335" r="6" fill="#4f5d75" stroke="#4f5d75" stroke-width="1.25"/>
+        <circle cx="917" cy="335" r="6" fill="#4f5d75" stroke="#4f5d75" stroke-width="1.25"/>
+        <circle cx="938" cy="335" r="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.25"/>
+        <circle cx="959" cy="335" r="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.25"/>
+        <circle cx="980" cy="335" r="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.25"/>
+        <text x="1022" y="341" text-anchor="middle" font-size="15" font-weight="600" fill="#2d3142">2/5</text>
+        <path d="M22 371 L1075 371" stroke="#2d3142" stroke-width="1.4" fill="none"/>
+        <text x="22" y="419" text-anchor="start" font-size="19" font-weight="650" fill="#2d3142">Weighted fit</text>
+        <text x="317" y="417" text-anchor="middle" font-size="12" font-weight="600" fill="#4f5d75" class="mono">100%</text>
+        <text x="502" y="424" text-anchor="middle" font-size="29" font-weight="650" fill="#2d3142">3.55</text>
+        <text x="732" y="424" text-anchor="middle" font-size="29" font-weight="650" fill="#bf4520">4.20</text>
+        <text x="962" y="424" text-anchor="middle" font-size="29" font-weight="650" fill="#2d3142">3.30</text>
+      </svg>
+    </div>
+    <footer>
+      <p>Each filled dot is one point. Higher is better, including lower operating effort. Score = sum of rating × weight.</p>
+      <p>ADR 014   /   Illustrative review panel scores</p>
+    </footer>
+  </main>
+</body>
+</html>

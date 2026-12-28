@@ -5,7 +5,7 @@ Pure Python 3.10+ standard library.
 
 Usage:
   python scripts/build_studio.py           # regenerate synced blocks in assets/index.html
-  python scripts/build_studio.py --check   # verify assets/index.html is up-to-date and all 62 examples exist
+  python scripts/build_studio.py --check   # verify assets/index.html is up-to-date and all examples exist
 """
 
 from __future__ import annotations
@@ -14,6 +14,7 @@ import argparse
 import json
 import re
 import sys
+from html import escape
 from pathlib import Path
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
@@ -25,9 +26,9 @@ sys.path.insert(0, str(SCRIPTS_DIR))
 import daisy68_catalog as d68  # noqa: E402
 import verify_contrast as vc  # noqa: E402
 
-CATALOG_62: list[tuple[str, str, str, bool]] = [
+CATALOG: list[tuple[str, str, str, bool]] = [
     ('architecture', '01', 'Architecture', True),
-    ('paved-road-animated', '01c', 'Secure paved road · animated', False),
+    ('paved-road-animated', '01c', 'Paved road · animated', False),
     ('architecture-delta', '02', 'Architecture delta', True),
     ('it-state', '03', 'IT current-state', True),
     ('flowchart', '04', 'Flowchart', True),
@@ -46,14 +47,14 @@ CATALOG_62: list[tuple[str, str, str, bool]] = [
     ('org-chart', '16', 'Org chart', True),
     ('layers', '17', 'Layers', True),
     ('exploded', '18', 'Exploded axonometric', True),
-    ('exploded-phone-animated', '18e', 'Exploded · phone, animated', False),
-    ('exploded-unboxing-animated', '18f', 'Exploded · unboxing, animated', False),
-    ('exploded-ai-stack-animated', '18g', 'Exploded · AI agent stack, animated', False),
-    ('exploded-keyboard-animated', '18h', 'Exploded · keyboard, animated', False),
+    ('exploded-phone-animated', '18e', 'Phone · animated', False),
+    ('exploded-unboxing-animated', '18f', 'Unboxing · animated', False),
+    ('exploded-ai-stack-animated', '18g', 'AI stack · animated', False),
+    ('exploded-keyboard-animated', '18h', 'Keyboard · animated', False),
     ('axonometric-plan', '19', 'Axonometric plan', True),
-    ('axonometric-plan-campus-animated', '19d', 'Axonometric plan · campus, animated', False),
-    ('axonometric-plan-coffee-shop-animated', '19e', 'Axonometric plan · coffee shop, animated', False),
-    ('axonometric-plan-warehouse-animated', '19f', 'Axonometric plan · warehouse, animated', False),
+    ('axonometric-plan-campus-animated', '19d', 'Campus · animated', False),
+    ('axonometric-plan-coffee-shop-animated', '19e', 'Coffee shop · animated', False),
+    ('axonometric-plan-warehouse-animated', '19f', 'Warehouse · animated', False),
     ('venn', '20', 'Venn', True),
     ('pyramid', '21', 'Pyramid', True),
     ('bar', '22', 'Bar', True),
@@ -88,40 +89,66 @@ CATALOG_62: list[tuple[str, str, str, bool]] = [
     ('unit-grid', '50', 'Unit Grid', True),
     ('schedule-network', '51', 'Schedule network', True),
     ('git-graph', '52', 'Git graph', True),
+    ('rag-agent', '53', 'RAG & AI agent', True),
+    ('neural-architecture', '54', 'Transformer block', True),
+    ('c4-container', '55', 'C4 container', True),
+    ('network-topology', '56', 'Network topology', True),
+    ('packet-layout', '57', 'Packet layout', True),
+    ('memory-layout', '58', 'Memory layout', True),
+    ('trace-waterfall', '59', 'Trace waterfall', True),
+    ('cicd-pipeline', '60', 'CI/CD pipeline', True),
+    ('attack-tree', '61', 'Attack tree', True),
+    ('bowtie-risk', '62', 'Bowtie risk', True),
+    ('mind-map', '63', 'Mind map', True),
+    ('funnel', '64', 'Conversion funnel', True),
+    ('box-plot', '65', 'Box plot', True),
+    ('chord', '66', 'Chord diagram', True),
+    ('decision-tree', '67', 'Decision tree', True),
+    ('comparison-matrix', '68', 'ADR comparison matrix', True),
 ]
 
 
 def render_tabs() -> str:
     rows: list[str] = []
-    for idx, (slug, code, title, is_core) in enumerate(CATALOG_62):
+    for idx, (slug, code, title, is_core) in enumerate(CATALOG):
         cls = "tab active" if idx == 0 else "tab"
         extra = "" if is_core else ' data-variant-item="1"'
         rows.append(
             f'          <button class="{cls}" data-diagram="{slug}"{extra}>'
-            f'<span class="eyebrow">{code}</span>{title}</button>'
+            f'<span class="eyebrow">{code}</span>{escape(title)}</button>'
         )
     return "\n".join(rows)
 
 
 def replace_marker(text: str, start_marker: str, end_marker: str, payload: str) -> str:
     pattern = re.compile(re.escape(start_marker) + r"[\s\S]*?" + re.escape(end_marker))
-    if not pattern.search(text):
-        raise ValueError(f"Missing build marker pair: {start_marker} .. {end_marker}")
+    if text.count(start_marker) != 1 or text.count(end_marker.strip()) != 1 or not pattern.search(text):
+        raise ValueError(f"Missing or ambiguous build marker pair: {start_marker} .. {end_marker}")
     return pattern.sub(lambda _: f"{start_marker}\n{payload}\n{end_marker}", text, count=1)
 
 
 def sync_studio(check_only: bool = False) -> tuple[bool, str]:
+    slugs = {row[0] for row in CATALOG}
+    codes = {row[1] for row in CATALOG}
+    core_codes = [code for _, code, _, core in CATALOG if core]
+    unique_entries = len(slugs) == len(codes) == len(CATALOG)
+    if not unique_entries or len(CATALOG) != 78 or core_codes != [f"{n:02d}" for n in range(1, 69)]:
+        return False, "Expected 68 ordered core and 10 animated diagrams with unique slugs and codes"
+    for slug, code, _, core in CATALOG:
+        if (not re.fullmatch(r"[a-z0-9-]+", slug) or not re.fullmatch(r"[0-9]{2}[a-z]?", code)
+                or code[:2] not in core_codes or core == slug.endswith("-animated") or core != code.isdigit()):
+            return False, f"Inconsistent diagram entry: {code} {slug}"
     d68.validate_catalog()
     contrast = vc.audit_matrix()
     if contrast["status"] != "OK":
         return False, f"Contrast matrix failed: {contrast['failures']}"
 
-    missing = [slug for slug, _, _, _ in CATALOG_62 if not (EXAMPLES_DIR / f"example-{slug}.html").is_file()]
+    missing = [slug for slug, _, _, _ in CATALOG if not (EXAMPLES_DIR / f"example-{slug}.html").is_file()]
     if missing:
         return False, f"Missing example file(s) in assets/examples/: {', '.join(missing)}"
 
     on_disk = {p.name for p in EXAMPLES_DIR.glob("example-*.html")}
-    declared = {f"example-{slug}.html" for slug, _, _, _ in CATALOG_62}
+    declared = {f"example-{slug}.html" for slug in slugs}
     extras = sorted(on_disk - declared)
     if extras:
         return False, f"Undeclared example file(s) in assets/examples/: {', '.join(extras)}"
@@ -130,16 +157,21 @@ def sync_studio(check_only: bool = False) -> tuple[bool, str]:
         return False, f"Missing studio HTML: {STUDIO_HTML}"
 
     original = STUDIO_HTML.read_text(encoding="utf-8")
+    for theme, palette in re.findall(r'data-pair="([^:"]+):([^"]+)"', original):
+        if theme not in vc.THEMES or palette not in vc.PALETTES:
+            return False, f"Unknown studio pairing: {theme}:{palette}"
     updated = replace_marker(
         original,
         "<!-- BUILD:TABS_START -->",
         "          <!-- BUILD:TABS_END -->",
         render_tabs(),
     )
-    tokens_js = (
-        f"    const THEMES = {json.dumps(vc.THEMES, ensure_ascii=False)};\n"
-        f"    const PALETTES = {json.dumps(vc.PALETTES, ensure_ascii=False)};"
-    )
+    tokens = {
+        "THEMES": vc.THEMES, "PALETTES": vc.PALETTES, "CHROME": vc.CHROME,
+        "ON_ACCENT": vc.ON_ACCENT, "PROFILE_ROLES": vc.PROFILE_ROLES,
+        "PROFILE_BASE": {k: {pol: vc.profile_base(k, pol) for pol in ("light", "dark")} for k in vc.THEMES},
+    }
+    tokens_js = "\n".join(f"    const {key} = {json.dumps(value, ensure_ascii=False)};" for key, value in tokens.items())
     updated = replace_marker(
         updated,
         "/* BUILD:TOKENS_START */",
@@ -157,18 +189,28 @@ def sync_studio(check_only: bool = False) -> tuple[bool, str]:
     if check_only:
         if updated != original:
             return False, "assets/index.html is out of sync; run python scripts/build_studio.py"
-        return True, f"OK build_studio: {len(CATALOG_62)} examples, {len(vc.THEMES)}x{len(vc.PALETTES)} tokens, {len(d68.DAISY_68_ITEMS)} visual components in sync"
+        return True, f"OK build_studio: {len(CATALOG)} examples, {len(vc.THEMES)}x{len(vc.PALETTES)} tokens, {len(d68.DAISY_68_ITEMS)} visual components in sync"
 
-    STUDIO_HTML.write_text(updated, encoding="utf-8")
-    return True, f"Synced {STUDIO_HTML} ({len(CATALOG_62)} examples, {len(d68.DAISY_68_ITEMS)} components, {len(updated)} chars)"
+    if updated != original:
+        STUDIO_HTML.write_text(updated, encoding="utf-8")
+    return True, f"Synced {STUDIO_HTML} ({len(CATALOG)} examples, {len(d68.DAISY_68_ITEMS)} components, {len(updated)} chars)"
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build or check otto-diagram-studio assets/index.html.")
     parser.add_argument("--check", action="store_true", help="Check synchronization without writing")
+    parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
-    ok, msg = sync_studio(check_only=args.check)
-    print(msg)
+    try:
+        ok, msg = sync_studio(check_only=args.check)
+    except (ValueError, OSError, KeyError) as exc:
+        ok, msg = False, str(exc)
+    if args.json:
+        print(json.dumps({"status": "OK" if ok else "FAIL", "message": msg, "check": args.check,
+                          "examples": len(CATALOG), "core": sum(row[3] for row in CATALOG),
+                          "components": len(d68.DAISY_68_ITEMS)}))
+    else:
+        print(msg)
     return 0 if ok else 1
 
 

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finding the slow branch in checkout · Trace waterfall</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #2d3142; background: #f5f5f5; font: 15px/1.5 system-ui, sans-serif; }
+    main { max-width: 1196px; margin: auto; padding: clamp(20px, 4vw, 48px); }
+    header, footer { display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+    header { padding-bottom: 21px; border-bottom: 1px solid #c6cbd3; }
+    h1 { font: 400 clamp(29px, 3.4vw, 44px)/1.09 Georgia, serif; letter-spacing: -.025em; margin: 10px 0; }
+    p { margin: 0; color: #4f5d75; max-width: 78ch; }
+    .mono, small { font-family: ui-monospace, Consolas, monospace; }
+    small { text-transform: uppercase; font-size: 12px; letter-spacing: .105em; color: #4f5d75; }
+    b { color: #bf4520; margin-right: 12px; }
+    aside { white-space: nowrap; text-align: right; }
+    strong { display: block; font: 400 36px/1.25 Georgia, serif; color: #bf4520; }
+    .diagram-container { overflow-x: auto; margin: 14px 0; }
+    svg { display: block; width: 100%; min-width: 1040px; height: auto; stroke-linejoin: round; }
+    footer { border-top: 1px solid #c6cbd3; padding-top: 16px; align-items: baseline; font-size: 13px; }
+    footer p + p { text-align: right; }
+    @media (max-width: 760px) {
+      header, footer { display: grid; gap: 12px; }
+      aside, footer p + p { text-align: left; }
+      strong { display: inline; font-size: 24px; margin-right: 10px; }
+    }
+    @media print {
+      @page { size: landscape; margin: 12mm; }
+      main { padding: 0; break-inside: avoid; }
+      header { padding-bottom: 10px; }
+      h1 { font-size: 30px; margin: 4px 0; }
+      .diagram-container { margin: 8px 0; overflow: visible; }
+      footer { padding-top: 8px; }
+      svg { min-width: 0; max-height: 57vh; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <small><b>59</b>Trace waterfall · Field notes</small>
+        <h1>Finding the slow branch in checkout</h1>
+        <p>Pricing and stock reservation start together at 60 ms. The order writer waits for the slower call, then spends 20 ms waiting to run.</p>
+      </div>
+      <aside><strong>240 ms</strong><small>root span</small></aside>
+    </header>
+    <div class="diagram-container" tabindex="0" role="region" aria-label="Trace waterfall diagram">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 466" role="img" aria-labelledby="trace-waterfall-title trace-waterfall-desc">
+        <title id="trace-waterfall-title">Finding the slow branch in checkout</title>
+        <desc id="trace-waterfall-desc">A parent checkout span contains cart, parallel pricing and stock spans, and the final write. Stock ends at 180 ms, 32 ms after pricing. Nested pricing spans overlap.</desc>
+        <defs>
+          <marker id="head-4f5d75" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#4f5d75"/></marker>
+        </defs>
+        <text x="18" y="30" text-anchor="start" font-size="12" font-weight="600" fill="#4f5d75" class="mono">SERVICE  /  OPERATION</text>
+        <text x="1074" y="30" text-anchor="end" font-size="12" font-weight="600" fill="#4f5d75" class="mono">DURATION</text>
+        <text x="268" y="30" text-anchor="middle" font-size="12" font-weight="600" fill="#4f5d75" class="mono">0 ms</text>
+        <path d="M268 49 L268 406" stroke="#c6cbd3" stroke-width="1" fill="none" stroke-dasharray="3 4"/>
+        <text x="384" y="30" text-anchor="middle" font-size="12" font-weight="600" fill="#4f5d75" class="mono">40 ms</text>
+        <path d="M384 49 L384 406" stroke="#c6cbd3" stroke-width="1" fill="none" stroke-dasharray="3 4"/>
+        <text x="500" y="30" text-anchor="middle" font-size="12" font-weight="600" fill="#4f5d75" class="mono">80 ms</text>
+        <path d="M500 49 L500 406" stroke="#c6cbd3" stroke-width="1" fill="none" stroke-dasharray="3 4"/>
+        <text x="616" y="30" text-anchor="middle" font-size="12" font-weight="600" fill="#4f5d75" class="mono">120 ms</text>
+        <path d="M616 90 L616 258" stroke="#c6cbd3" stroke-width="1" fill="none" stroke-dasharray="3 4"/>
+        <path d="M616 294 L616 309" stroke="#c6cbd3" stroke-width="1" fill="none" stroke-dasharray="3 4"/>
+        <path d="M616 346 L616 406" stroke="#c6cbd3" stroke-width="1" fill="none" stroke-dasharray="3 4"/>
+        <text x="732" y="30" text-anchor="middle" font-size="12" font-weight="600" fill="#4f5d75" class="mono">160 ms</text>
+        <path d="M732 49 L732 406" stroke="#c6cbd3" stroke-width="1" fill="none" stroke-dasharray="3 4"/>
+        <text x="848" y="30" text-anchor="middle" font-size="12" font-weight="600" fill="#4f5d75" class="mono">200 ms</text>
+        <path d="M848 49 L848 351" stroke="#c6cbd3" stroke-width="1" fill="none" stroke-dasharray="3 4"/>
+        <path d="M848 397 L848 406" stroke="#c6cbd3" stroke-width="1" fill="none" stroke-dasharray="3 4"/>
+        <text x="964" y="30" text-anchor="middle" font-size="12" font-weight="600" fill="#4f5d75" class="mono">240 ms</text>
+        <path d="M964 49 L964 406" stroke="#c6cbd3" stroke-width="1" fill="none" stroke-dasharray="3 4"/>
+        <text x="18" y="77" text-anchor="start" font-size="16" font-weight="650" fill="#2d3142">POST /checkout</text>
+        <rect x="268.0" y="56" width="696.0" height="32" rx="4" fill="#2d3142" stroke="none" stroke-width="1"/>
+        <text x="1074" y="77" text-anchor="end" font-size="14" font-weight="600" fill="#2d3142" class="mono">240 ms</text>
+        <text x="616.0" y="77" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff" class="mono">0 – 240</text>
+        <path d="M26 98 L26 123" stroke="#c6cbd3" stroke-width="1.5" fill="none"/>
+        <path d="M26 123 L38 123" stroke="#c6cbd3" stroke-width="1.5" fill="none"/>
+        <text x="46" y="128" text-anchor="start" font-size="16" font-weight="500" fill="#2d3142">Read cart</text>
+        <rect x="291.2" y="107" width="139.2" height="32" rx="4" fill="#4f5d75" stroke="none" stroke-width="1"/>
+        <text x="1074" y="128" text-anchor="end" font-size="14" font-weight="600" fill="#2d3142" class="mono">48 ms</text>
+        <text x="360.8" y="128" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff" class="mono">8 – 56</text>
+        <path d="M26 149 L26 174" stroke="#c6cbd3" stroke-width="1.5" fill="none"/>
+        <path d="M26 174 L38 174" stroke="#c6cbd3" stroke-width="1.5" fill="none"/>
+        <text x="46" y="179" text-anchor="start" font-size="16" font-weight="500" fill="#2d3142">Price basket</text>
+        <rect x="442.0" y="158" width="255.2" height="32" rx="4" fill="#4f5d75" stroke="none" stroke-width="1"/>
+        <text x="1074" y="179" text-anchor="end" font-size="14" font-weight="600" fill="#2d3142" class="mono">88 ms</text>
+        <text x="569.6" y="179" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff" class="mono">60 – 148</text>
+        <path d="M54 200 L54 225" stroke="#c6cbd3" stroke-width="1.5" fill="none"/>
+        <path d="M54 225 L66 225" stroke="#c6cbd3" stroke-width="1.5" fill="none"/>
+        <text x="74" y="230" text-anchor="start" font-size="16" font-weight="500" fill="#2d3142">Load rates</text>
+        <rect x="465.2" y="209" width="150.8" height="32" rx="4" fill="#2e5aa8" stroke="none" stroke-width="1"/>
+        <text x="1074" y="230" text-anchor="end" font-size="14" font-weight="600" fill="#2d3142" class="mono">52 ms</text>
+        <text x="540.6" y="230" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff" class="mono">68 – 120</text>
+        <path d="M54 251 L54 276" stroke="#c6cbd3" stroke-width="1.5" fill="none"/>
+        <path d="M54 276 L66 276" stroke="#c6cbd3" stroke-width="1.5" fill="none"/>
+        <text x="74" y="281" text-anchor="start" font-size="16" font-weight="500" fill="#2d3142">Apply coupons</text>
+        <rect x="511.6" y="260" width="174.0" height="32" rx="4" fill="#2e5aa8" stroke="none" stroke-width="1"/>
+        <text x="1074" y="281" text-anchor="end" font-size="14" font-weight="600" fill="#2d3142" class="mono">60 ms</text>
+        <text x="598.6" y="281" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff" class="mono">84 – 144</text>
+        <path d="M26 302 L26 327" stroke="#c6cbd3" stroke-width="1.5" fill="none"/>
+        <path d="M26 327 L38 327" stroke="#c6cbd3" stroke-width="1.5" fill="none"/>
+        <text x="46" y="332" text-anchor="start" font-size="16" font-weight="650" fill="#bf4520">Reserve stock</text>
+        <rect x="442.0" y="311" width="348.0" height="32" rx="4" fill="#bf4520" stroke="none" stroke-width="1"/>
+        <text x="1074" y="332" text-anchor="end" font-size="14" font-weight="600" fill="#bf4520" class="mono">120 ms</text>
+        <text x="616.0" y="332" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff" class="mono">60 – 180</text>
+        <path d="M26 353 L26 378" stroke="#c6cbd3" stroke-width="1.5" fill="none"/>
+        <path d="M26 378 L38 378" stroke="#c6cbd3" stroke-width="1.5" fill="none"/>
+        <text x="46" y="383" text-anchor="start" font-size="16" font-weight="500" fill="#2d3142">Write order</text>
+        <rect x="848.0" y="362" width="92.8" height="32" rx="4" fill="#4f5d75" stroke="none" stroke-width="1"/>
+        <text x="1074" y="383" text-anchor="end" font-size="14" font-weight="600" fill="#2d3142" class="mono">32 ms</text>
+        <text x="894.4" y="383" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff" class="mono">200 – 232</text>
+        <path d="M790 344 V363 H848 V394" stroke="#4f5d75" stroke-width="1.4" fill="none" marker-end="url(#head-4f5d75)" stroke-dasharray="4 3"/>
+        <rect x="790" y="354" width="58" height="18" rx="2" fill="#e8ebee" stroke="#4f5d75" stroke-width="1"/>
+        <path d="M819 373 V433 H689" stroke="#4f5d75" stroke-width="1.25" fill="none"/>
+        <text x="675" y="437" text-anchor="end" font-size="12" font-weight="600" fill="#4f5d75" class="mono">20 ms   /   AWAIT DISPATCH</text>
+      </svg>
+    </div>
+    <footer>
+      <p>Indentation indicates parentage. Coral marks the critical branch. The outlined interval is an async gap.</p>
+      <p>Illustrative OpenTelemetry trace   /   Wall time, not summed CPU.</p>
+    </footer>
+  </main>
+</body>
+</html>

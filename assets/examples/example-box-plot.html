@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How variable is a cold query? · Box plot</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #2d3142; background: #f5f5f5; font: 15px/1.5 system-ui, sans-serif; }
+    main { max-width: 1196px; margin: auto; padding: clamp(20px, 4vw, 48px); }
+    header, footer { display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+    header { padding-bottom: 21px; border-bottom: 1px solid #c6cbd3; }
+    h1 { font: 400 clamp(29px, 3.4vw, 44px)/1.09 Georgia, serif; letter-spacing: -.025em; margin: 10px 0; }
+    p { margin: 0; color: #4f5d75; max-width: 78ch; }
+    .mono, small { font-family: ui-monospace, Consolas, monospace; }
+    small { text-transform: uppercase; font-size: 12px; letter-spacing: .105em; color: #4f5d75; }
+    b { color: #bf4520; margin-right: 12px; }
+    aside { white-space: nowrap; text-align: right; }
+    strong { display: block; font: 400 36px/1.25 Georgia, serif; color: #bf4520; }
+    .diagram-container { overflow-x: auto; margin: 14px 0; }
+    svg { display: block; width: 100%; min-width: 1040px; height: auto; stroke-linejoin: round; }
+    footer { border-top: 1px solid #c6cbd3; padding-top: 16px; align-items: baseline; font-size: 13px; }
+    footer p + p { text-align: right; }
+    @media (max-width: 760px) {
+      header, footer { display: grid; gap: 12px; }
+      aside, footer p + p { text-align: left; }
+      strong { display: inline; font-size: 24px; margin-right: 10px; }
+    }
+    @media print {
+      @page { size: landscape; margin: 12mm; }
+      main { padding: 0; break-inside: avoid; }
+      header { padding-bottom: 10px; }
+      h1 { font-size: 30px; margin: 4px 0; }
+      .diagram-container { margin: 8px 0; overflow: visible; }
+      footer { padding-top: 8px; }
+      svg { min-width: 0; max-height: 57vh; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <small><b>65</b>Box plot · Field notes</small>
+        <h1>How variable is a cold query?</h1>
+        <p>The middle half of full scans spans 48 ms, three times the range of cache hits. A single slow scan reaches 196 ms.</p>
+      </div>
+      <aside><strong>101 ms</strong><small>full scan median</small></aside>
+    </header>
+    <div class="diagram-container" tabindex="0" role="region" aria-label="Box plot diagram">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 470" role="img" aria-labelledby="box-plot-title box-plot-desc">
+        <title id="box-plot-title">How variable is a cold query?</title>
+        <desc id="box-plot-desc">Horizontal boxes encode quartiles and medians for cache hits, index lookups and full scans. Whiskers end at observations within 1.5 IQR of the box. Hollow dots mark the 62 and 196 ms outliers.</desc>
+        <text x="20" y="31" text-anchor="start" font-size="12" font-weight="600" fill="#4f5d75" class="mono">QUERY PATH</text>
+        <text x="1076" y="31" text-anchor="end" font-size="12" font-weight="600" fill="#4f5d75" class="mono">DURATION (ms)</text>
+        <text x="199.0" y="63" text-anchor="middle" font-size="12" font-weight="600" fill="#4f5d75" class="mono">0</text>
+        <path d="M199.0 77 L199.0 277" stroke="#c6cbd3" stroke-width="1" fill="none" stroke-dasharray="3 5"/>
+        <text x="304.0" y="63" text-anchor="middle" font-size="12" font-weight="600" fill="#4f5d75" class="mono">25</text>
+        <path d="M304.0 77 L304.0 277" stroke="#c6cbd3" stroke-width="1" fill="none" stroke-dasharray="3 5"/>
+        <text x="409.0" y="63" text-anchor="middle" font-size="12" font-weight="600" fill="#4f5d75" class="mono">50</text>
+        <path d="M409.0 77 L409.0 277" stroke="#c6cbd3" stroke-width="1" fill="none" stroke-dasharray="3 5"/>
+        <text x="514.0" y="63" text-anchor="middle" font-size="12" font-weight="600" fill="#4f5d75" class="mono">75</text>
+        <path d="M514.0 77 L514.0 277" stroke="#c6cbd3" stroke-width="1" fill="none" stroke-dasharray="3 5"/>
+        <text x="619.0" y="63" text-anchor="middle" font-size="12" font-weight="600" fill="#4f5d75" class="mono">100</text>
+        <path d="M619.0 77 L619.0 277" stroke="#c6cbd3" stroke-width="1" fill="none" stroke-dasharray="3 5"/>
+        <text x="724.0" y="63" text-anchor="middle" font-size="12" font-weight="600" fill="#4f5d75" class="mono">125</text>
+        <path d="M724.0 77 L724.0 277" stroke="#c6cbd3" stroke-width="1" fill="none" stroke-dasharray="3 5"/>
+        <text x="829.0" y="63" text-anchor="middle" font-size="12" font-weight="600" fill="#4f5d75" class="mono">150</text>
+        <path d="M829.0 77 L829.0 277" stroke="#c6cbd3" stroke-width="1" fill="none" stroke-dasharray="3 5"/>
+        <text x="934.0" y="63" text-anchor="middle" font-size="12" font-weight="600" fill="#4f5d75" class="mono">175</text>
+        <path d="M934.0 77 L934.0 277" stroke="#c6cbd3" stroke-width="1" fill="none" stroke-dasharray="3 5"/>
+        <text x="1039.0" y="63" text-anchor="middle" font-size="12" font-weight="600" fill="#4f5d75" class="mono">200</text>
+        <path d="M1039.0 77 L1039.0 277" stroke="#c6cbd3" stroke-width="1" fill="none" stroke-dasharray="3 5"/>
+        <text x="20" y="113" text-anchor="start" font-size="17" font-weight="650" fill="#2d3142">Cache hit</text>
+        <path d="M232.6 107 L400.6 107" stroke="#4f5d75" stroke-width="2" fill="none"/>
+        <path d="M232.6 95 L232.6 119" stroke="#4f5d75" stroke-width="1.75" fill="none"/>
+        <path d="M400.6 95 L400.6 119" stroke="#4f5d75" stroke-width="1.75" fill="none"/>
+        <rect x="257.8" y="89" width="67.2" height="36" rx="2" fill="#e8edf6" stroke="#4f5d75" stroke-width="1.8"/>
+        <path d="M283.0 89 L283.0 125" stroke="#4f5d75" stroke-width="4" fill="none"/>
+        <circle cx="459.4" cy="107" r="5" fill="#ffffff" stroke="#4f5d75" stroke-width="2"/>
+        <text x="20" y="183" text-anchor="start" font-size="17" font-weight="650" fill="#2d3142">Index lookup</text>
+        <path d="M278.8 177 L703.0 177" stroke="#4f5d75" stroke-width="2" fill="none"/>
+        <path d="M278.8 165 L278.8 189" stroke="#4f5d75" stroke-width="1.75" fill="none"/>
+        <path d="M703.0 165 L703.0 189" stroke="#4f5d75" stroke-width="1.75" fill="none"/>
+        <rect x="383.8" y="159" width="147.0" height="36" rx="2" fill="#e8edf6" stroke="#4f5d75" stroke-width="1.8"/>
+        <path d="M438.4 159 L438.4 195" stroke="#4f5d75" stroke-width="4" fill="none"/>
+        <text x="20" y="253" text-anchor="start" font-size="17" font-weight="650" fill="#2d3142">Full scan</text>
+        <path d="M417.4 247 L879.4 247" stroke="#bf4520" stroke-width="2" fill="none"/>
+        <path d="M417.4 235 L417.4 259" stroke="#bf4520" stroke-width="1.75" fill="none"/>
+        <path d="M879.4 235 L879.4 259" stroke="#bf4520" stroke-width="1.75" fill="none"/>
+        <rect x="535.0" y="229" width="201.6" height="36" rx="2" fill="#fff2eb" stroke="#bf4520" stroke-width="1.8"/>
+        <path d="M623.2 229 L623.2 265" stroke="#bf4520" stroke-width="4" fill="none"/>
+        <circle cx="1022.2" cy="247" r="5" fill="#ffffff" stroke="#bf4520" stroke-width="2"/>
+
+        <!-- Exact sample summaries -->
+        <path d="M20 304 L1080 304" stroke="#2d3142" stroke-width="1.4" fill="none"/>
+        <text x="20" y="333" text-anchor="start" font-size="12" font-weight="600" fill="#4f5d75" class="mono">PATH</text>
+        <text x="20" y="367" text-anchor="start" font-size="15" font-weight="450" fill="#2d3142">Cache hit</text>
+        <text x="20" y="403" text-anchor="start" font-size="15" font-weight="450" fill="#2d3142">Index lookup</text>
+        <text x="20" y="439" text-anchor="start" font-size="15" font-weight="450" fill="#2d3142">Full scan</text>
+        <text x="200" y="333" text-anchor="middle" font-size="12" font-weight="600" fill="#4f5d75" class="mono">MIN</text>
+        <text x="200" y="367" text-anchor="middle" font-size="15" font-weight="450" fill="#2d3142">8</text>
+        <text x="200" y="403" text-anchor="middle" font-size="15" font-weight="450" fill="#2d3142">19</text>
+        <text x="200" y="439" text-anchor="middle" font-size="15" font-weight="450" fill="#2d3142">52</text>
+        <text x="317" y="333" text-anchor="middle" font-size="12" font-weight="600" fill="#4f5d75" class="mono">Q1</text>
+        <text x="317" y="367" text-anchor="middle" font-size="15" font-weight="450" fill="#2d3142">14</text>
+        <text x="317" y="403" text-anchor="middle" font-size="15" font-weight="450" fill="#2d3142">44</text>
+        <text x="317" y="439" text-anchor="middle" font-size="15" font-weight="450" fill="#2d3142">80</text>
+        <text x="434" y="333" text-anchor="middle" font-size="12" font-weight="600" fill="#4f5d75" class="mono">MEDIAN</text>
+        <text x="434" y="367" text-anchor="middle" font-size="15" font-weight="650" fill="#2d3142">20</text>
+        <text x="434" y="403" text-anchor="middle" font-size="15" font-weight="650" fill="#2d3142">57</text>
+        <text x="434" y="439" text-anchor="middle" font-size="15" font-weight="650" fill="#bf4520">101</text>
+        <text x="551" y="333" text-anchor="middle" font-size="12" font-weight="600" fill="#4f5d75" class="mono">Q3</text>
+        <text x="551" y="367" text-anchor="middle" font-size="15" font-weight="450" fill="#2d3142">30</text>
+        <text x="551" y="403" text-anchor="middle" font-size="15" font-weight="450" fill="#2d3142">79</text>
+        <text x="551" y="439" text-anchor="middle" font-size="15" font-weight="450" fill="#2d3142">128</text>
+        <text x="668" y="333" text-anchor="middle" font-size="12" font-weight="600" fill="#4f5d75" class="mono">IQR</text>
+        <text x="668" y="367" text-anchor="middle" font-size="15" font-weight="450" fill="#2d3142">16</text>
+        <text x="668" y="403" text-anchor="middle" font-size="15" font-weight="450" fill="#2d3142">35</text>
+        <text x="668" y="439" text-anchor="middle" font-size="15" font-weight="450" fill="#2d3142">48</text>
+        <text x="845" y="333" text-anchor="middle" font-size="12" font-weight="600" fill="#4f5d75" class="mono">HIGH WHISKER</text>
+        <text x="845" y="367" text-anchor="middle" font-size="15" font-weight="450" fill="#2d3142">48</text>
+        <text x="845" y="403" text-anchor="middle" font-size="15" font-weight="450" fill="#2d3142">120</text>
+        <text x="845" y="439" text-anchor="middle" font-size="15" font-weight="450" fill="#2d3142">162</text>
+        <text x="1030" y="333" text-anchor="middle" font-size="12" font-weight="600" fill="#4f5d75" class="mono">MAX</text>
+        <text x="1030" y="367" text-anchor="middle" font-size="15" font-weight="450" fill="#2d3142">62</text>
+        <text x="1030" y="403" text-anchor="middle" font-size="15" font-weight="450" fill="#2d3142">120</text>
+        <text x="1030" y="439" text-anchor="middle" font-size="15" font-weight="450" fill="#2d3142">196</text>
+      </svg>
+    </div>
+    <footer>
+      <p>Box = Q1 to Q3. The thick line marks the median. Whiskers reach the last values within 1.5 × IQR.</p>
+      <p>Hollow dots are outliers. All values in ms.</p>
+    </footer>
+  </main>
+</body>
+</html>
