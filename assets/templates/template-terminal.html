@@ -4,10 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Diagram</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
     <style>
       *,
       *::before,
@@ -142,7 +138,7 @@
         <h1>[Diagram title]</h1>
 
         <!-- Replace [diagram-slug] with a unique slug for this diagram before export. -->
-        <div class="diagram-container">
+        <div class="diagram-container" role="region" aria-label="Diagram" tabindex="0">
           <svg viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="[diagram-slug]-title [diagram-slug]-desc">
             <title id="[diagram-slug]-title">[Diagram title]</title>
             <desc id="[diagram-slug]-desc">[One sentence describing what the diagram shows]</desc>
@@ -179,7 +175,7 @@
 
             <!-- Draw arrows first, then nodes. Replace with your content.
                Text sizes run ~1-2px above the default scale: node-name 14px,
-               sublabel/arrow-label 9-10px, hub label 18px. See primitive-terminal.md. -->
+               sublabel/arrow-label 9-10px, hub label 18px. -->
           </svg>
         </div>
       </main>
