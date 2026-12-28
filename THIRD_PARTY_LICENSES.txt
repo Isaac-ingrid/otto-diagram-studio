@@ -6,7 +6,7 @@ and motion recipes from the following upstream open-source projects:
 1. diagram-design
    Copyright (c) 2025 Cathryn Lavery
    License: MIT
-   Used for: 52 visual diagram type templates, icon library, and canonical
+   Used for: original diagram templates, icon library, and canonical
    static-first SVG example files under assets/templates/, assets/examples/,
    and assets/icons.html.
 

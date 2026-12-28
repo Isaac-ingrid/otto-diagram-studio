@@ -13,9 +13,9 @@
 
 | 预设档位 | 参数 `(response, bounce)` | 典型时长 | 适用交互 |
 | --- | --- | --- | --- |
-| `snap` | `(0.20, 0.08)` | ~230 ms | 按压回弹、弹窗入场、角标切态 |
-| `glide` | `(0.38, 0.02)` | ~495 ms | FLIP 换位、手风琴展开、原位放大 `morphClip` |
-| `flow` | `(0.48, 0.14)` | ~590 ms | 叠卡飞出、扇形展开、梯形上滑、环形 3D 轮播 |
+| `snap` | `(0.28, 0.12)` | 229 ms | 按压回弹、弹窗入场、角标切态 |
+| `glide` | `(0.42, 0)` | 497 ms | FLIP 换位、手风琴展开、原位放大 `morphClip` |
+| `flow` | `(0.50, 0)` | 592 ms | 叠卡飞出、扇形展开、梯形上滑、环形 3D 轮播 |
 
 核心辅助原语：`measure()` + `flip()`（布局无跳变重排）、`morphClip()`（从触发卡片坐标无缝扩展到展开态）、`lerp()`（跑马灯悬停阻尼刹车至 `0.22×` 速度）、`rubber()`（拖拽过界橡皮筋阻尼）。
 
@@ -38,12 +38,12 @@
 
 配套全局微交互：
 - **FLOW 连线控制**：支持 `Dashed`（虚线流动）/ `Solid`（实线脉冲）/ `Dotted`（点线）三种线型，以及 `Forward →` / `← Reverse` / `⇄ Bidir`（利用 SVG2 `marker-start` + `orient="auto-start-reverse"` 实现真正双向箭头）。
-- **平滑刹车跑马灯**：横排无缝循环，悬停或聚焦时阻尼平滑减速至 `0.22×`，点击卡片直接跳转并打开对应真实图型。
+- **平滑刹车跑马灯**：横排无缝循环，悬停时减速至约 `0.22×`，键盘聚焦时暂停并允许横向滚动，点击卡片直接跳转并打开对应真实图型。
 - **高斯磁吸 Dock**：指针水平移动时按高斯衰减曲线放大邻近图标，触摸设备自动退回静态稳定态。
 
 ## 四、DaisyUI v5 · 68 组件视觉图鉴
 
-`scripts/daisy68_catalog.py` 内置官方 7 大类全部 **68 个组件** 的主题联动 SVG 预览图（`viewBox="0 0 220 124"`），每一项均绑定 `var(--well-card)`、`var(--well-accent)`、`var(--well-on-accent)` 与 `var(--cat-1..8)`，且所有内部 `<defs>` ID 全局唯一：
+`scripts/daisy68_catalog.py` 内置官方 7 大类全部 **68 个组件** 的主题联动 SVG 预览图（`viewBox="0 0 220 124"`），按需绑定 `var(--well-card)`、`var(--well-accent)`、`var(--well-on-accent)` 与 `var(--cat-1..8)`，且所有内部 `<defs>` ID 全局唯一：
 
 - **Actions（6）**：Button、Dropdown、FAB / Speed Dial、Modal、Swap、Theme Controller
 - **Data Display（19）**：Accordion、Avatar、Aura、Badge、Card、Carousel、Chat bubble、Collapse、Countdown、Diff、Hover 3D card、Hover Gallery、Kbd、List、Stat、Status、Table、Text Rotate、Timeline
@@ -53,4 +53,4 @@
 - **Layout（8）**：Divider、Drawer sidebar、Footer、Hero、Indicator、Join、Mask、Stack
 - **Mockup（4）**：Browser mockup、Code mockup、Phone mockup、Window mockup
 
-增改任意组件缩略图后，运行 `<python> "<SKILL_DIR>/scripts/daisy68_catalog.py"` 校验 XML 与数量，再运行 `<python> "<SKILL_DIR>/scripts/build_studio.py"` 重新生成 `assets/index.html`。
+增改任意组件缩略图后，运行 `<python> "<SKILL_DIR>/scripts/daisy68_catalog.py"` 校验分类、元数据、XML、画布与引用，再运行 `<python> "<SKILL_DIR>/scripts/build_studio.py"` 同步 `assets/index.html` 的生成块，最后加 `--check` 做只读复验。组件代码是使用示意，工作台的矢量预览无需安装 DaisyUI。

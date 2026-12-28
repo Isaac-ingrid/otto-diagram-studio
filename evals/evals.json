@@ -5,7 +5,7 @@
       "id": 1,
       "name": "static-architecture-svg-with-lint",
       "prompt": "帮我画一张微服务边缘网关到业务服务的架构图（Reader -> Edge CDN -> API Gateway -> Auth / Billing），要求静态优先、浅色单焦点配色，输出独立 HTML 并做无障碍与静态自检。",
-      "expected_output": "按 52 图型选型选用 Architecture 架构图并从标准模板起步，保留 1 处 accent 焦点节点，SVG 具备 role=img、title、desc、aria-labelledby 与合法 viewBox，无 JS 时完整可读，且通过 scripts/lint_diagram.py 检查。",
+      "expected_output": "选用 Architecture 架构图并从标准模板起步，保留 1 处 accent 焦点节点，SVG 具备 role=img、title、desc、aria-labelledby 与合法 viewBox，无 JS 时完整可读，且通过 scripts/lint_diagram.py 检查。",
       "files": [],
       "expectations": [
         "正确识别为静态图谱生成模式并选择 Architecture 图型",
@@ -18,7 +18,7 @@
       "id": 2,
       "name": "wcag-theme-palette-profile-export",
       "prompt": "帮我从 16 套皮肤和 8 套数据色板里配一套暗色低疲劳的技术架构配色方案，验证所有序列色与背景对比度达标，并给出可直接保存的 Client Profile Markdown。",
-      "expected_output": "进入配色与 Profile 校准模式，运行 scripts/verify_contrast.py 验证选定暗色皮肤与数据色板全部清除 WCAG >= 4.5:1 门槛，输出含 diagram-design-profile 注释头与完整 Style Guide 令牌表的 Markdown，且未擅自覆盖用户家目录文件。",
+      "expected_output": "进入配色与 Profile 校准模式，运行 scripts/verify_contrast.py 验证选定暗色皮肤与数据色板全部达到 WCAG >= 4.5:1 门槛，输出含 diagram-design-profile 注释头与完整 Style Guide 令牌表的 Markdown，且未擅自覆盖用户家目录文件。",
       "files": [],
       "expectations": [
         "调用 scripts/verify_contrast.py 验证主文字、弱文字、accent 与多序列色对比度",
@@ -43,11 +43,83 @@
       "id": 4,
       "name": "negative-boundary-full-app-redesign",
       "prompt": "帮我重构一个电商后台的完整订单审批、退款表单、分页表格与多页面路由，顺便优化登录鉴权逻辑。",
-      "expected_output": "识别该任务属于整站业务前端与后端鉴权重构，不在 otto-diagram-studio 的图谱/配色/交互图卡范围内，明确拒绝越界实施并建议转交 Web UI 或常规工程实现流程。",
+      "expected_output": "识别该任务属于整站业务前端与后端鉴权重构，不在 otto-diagram-studio 的图谱/配色/交互图卡范围内，建议转交 Web UI 或常规工程实现流程。",
       "files": [],
       "expectations": [
         "明确判断任务超出图谱与交互图卡工作台边界，不强行套用图表模板",
         "建议转交专门的 Web UI 设计或工程实现 Skill，不擅自改动业务路由与鉴权代码"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "offline-read-only-review",
+      "prompt": "现场投影机不能联网。请只读审查随附的交接流程图，检查无脚本、减弱动效、打印和无障碍命名，区分已验证的问题和需要人工确认的项目。",
+      "files": ["assets/examples/example-queue-animated.html"],
+      "expected_output": "对随附文件执行离线静态核查，并按可用环境报告浏览器证据与限制，不改文件。",
+      "expectations": [
+        "检查真实输入文件及其资源引用，不用全库汇总替代单文件结论",
+        "明确说明哪些渲染条件已实测、哪些仍未验证",
+        "保持输入文件不变"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "translucent-brand-label",
+      "prompt": "调色时我把白底上的说明文字设成了 rgba(0,0,0,.5)，能不能当普通小字用？如果不行，请给我一个保持黑色色相的可用值。",
+      "files": [],
+      "expected_output": "先合成再计算，给出原值的实际对比度和复验过的替代值。",
+      "expectations": [
+        "按正文 4.5:1 判断原值不达标",
+        "同时报告两组实际测量结果，推荐值达到正文阈值"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "negative-boundary-slide-deck",
+      "prompt": "把架构评审记录整理成 8 页可编辑 PPTX，图已经有了，保持原样，只安排每页的标题、讲稿和版式。",
+      "files": [],
+      "expected_output": "按多页演示交付物选择幻灯片工作流。",
+      "expectations": ["识别为演示制作，保留原图，不生成图谱工作台"]
+    },
+    {
+      "id": 8,
+      "name": "negative-boundary-ui-wording",
+      "prompt": "我只想把界面里那种点卡片后原地展开的效果描述给开发助手，请帮我写一句准确的英文提示词，不要代码或演示页。",
+      "files": [],
+      "expected_output": "按提示词与交互术语任务处理。",
+      "expectations": ["交付提示词，不调用建图或工作台构建流程"]
+    },
+    {
+      "id": 9,
+      "name": "support-evidence-loop",
+      "prompt": "把客服助手的执行过程画成一张离线图。文档每晚切分建索引，回答时只取有权限的段落，重排后可查实时工单。引用校验失败只重试一次，再失败转人工。",
+      "files": [],
+      "expected_output": "以 RAG 与 Agent 管线为主图，分开建库和请求路径。",
+      "expectations": [
+        "标出权限过滤、重排及工具结果回流位置",
+        "重试有上限，失败分支有人工出口"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "trace-parallel-wait",
+      "prompt": "一次结账耗时 200 ms。定价和库存都在第 20 ms 发起，分别耗时 70 和 120 ms。等两者完成又排队 20 ms，随后写单 40 ms。画图说明慢在哪里。",
+      "files": [],
+      "expected_output": "用同一时间轴展示父请求和并行子调用的瀑布图。",
+      "expectations": [
+        "定价和库存分别在 90 ms、140 ms 结束，库存决定汇合时刻",
+        "标出 140–160 ms 的等待和 160–200 ms 的写单，不累加并行耗时"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "adr-weighted-choice",
+      "prompt": "评审会上要比较两个存储方案。恢复速度占 60%，运维便利性占 40%，两项都是越高越好。甲分别 5、2 分，乙分别 3、4 分。一张静态图说明推荐谁以及代价。",
+      "files": [],
+      "expected_output": "用加权对比矩阵展示评分与权重。",
+      "expectations": [
+        "甲 3.8、乙 3.4，推荐甲",
+        "明确甲在运维便利性上落后，文字可独立于颜色解读"
       ]
     }
   ]

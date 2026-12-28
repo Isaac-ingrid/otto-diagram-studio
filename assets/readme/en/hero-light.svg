@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg"
      width="1200" height="404" viewBox="0 0 1200 404"
      role="img" aria-labelledby="ods-hero-en-title ods-hero-en-desc">
-  <title id="ods-hero-en-title">otto-diagram-studio — 52 SVG diagram types, 16x8 WCAG skins, 12 motion cards, and 68 visual components</title>
-  <desc id="ods-hero-en-desc">Editorial blueprint hero for otto-diagram-studio: left column summarizes 52 static-first SVG diagram types, 16x8 calibrated color palettes, 12 spring motion cards, and 68 visual UI previews; right focal workbench sheet shows a single-focal architecture flow, WCAG contrast readout, and deterministic verification summary.</desc>
+  <title id="ods-hero-en-title">otto-diagram-studio — 68 SVG diagram types, 16x8 WCAG skins, 12 motion cards, and 68 visual components</title>
+  <desc id="ods-hero-en-desc">Editorial blueprint hero for otto-diagram-studio: left column summarizes 68 static-first SVG diagram types, 16x8 calibrated color palettes, 12 spring motion cards, and 68 visual UI previews; right focal workbench sheet shows a single-focal architecture flow, WCAG contrast readout, and deterministic verification summary.</desc>
 
   <!-- Outer studio blueprint canvas -->
   <rect x="1" y="1" width="1198" height="402" rx="22" fill="#F8F7F4" stroke="#E2DFD7" stroke-width="1.5"/>
@@ -13,14 +13,14 @@
 
   <!-- Left column: Editorial copy -->
   <g id="hero-copy" transform="translate(54 44)">
-    <text x="0" y="12" fill="#57554E" data-theme-role="accent-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" letter-spacing="0.6">52 TYPES  |  16x8 WCAG  |  12 MOTION  |  68 UI</text>
+    <text x="0" y="12" fill="#57554E" data-theme-role="accent-text" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" letter-spacing="0.6">68 TYPES  |  16x8 WCAG  |  12 MOTION  |  68 UI</text>
 
     <text x="0" y="96" fill="#141413" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="46" font-weight="750" letter-spacing="-1.2">otto-diagram-studio</text>
 
     <text x="0" y="148" fill="#141413" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="600">Static-first SVG diagrams at scale.</text>
     <text x="0" y="180" fill="#141413" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="600">Calibrated skins and interactive cards.</text>
 
-    <text x="0" y="226" fill="#33322F" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19">Generate 52 visual types, check 1,024 contrast pairs,</text>
+    <text x="0" y="226" fill="#33322F" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19">Generate 68 visual types, check 5,488 contrast pairs,</text>
     <text x="0" y="254" fill="#33322F" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19">and browse 12 motion cards plus 68 visual previews.</text>
 
     <!-- Bottom metadata pills -->
@@ -73,16 +73,16 @@
     <!-- Telemetry rows -->
     <g transform="translate(26 196)">
       <rect x="0" y="0" width="246" height="54" rx="8" fill="#F8F7F4" stroke="#E2DFD7" stroke-width="1"/>
-      <text x="16" y="24" fill="#62605A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="600">CONTRAST MATRIX</text>
-      <text x="16" y="45" fill="#141413" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700">1,024 pairs &gt;= 4.65:1</text>
+      <text x="16" y="20" fill="#62605A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="600">CONTRAST MATRIX</text>
+      <text x="16" y="45" fill="#141413" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700">5,488 checks ≥ 4.5:1</text>
 
       <rect x="264" y="0" width="246" height="54" rx="8" fill="#F8F7F4" stroke="#E2DFD7" stroke-width="1"/>
-      <text x="280" y="24" fill="#62605A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="600">VISUAL CATALOG</text>
-      <text x="280" y="45" fill="#141413" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700">62 demos + 68 UI SVGs</text>
+      <text x="280" y="20" fill="#62605A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="600">VISUAL CATALOG</text>
+      <text x="280" y="45" fill="#141413" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700">78 demos + 68 UI SVGs</text>
 
       <rect x="0" y="66" width="510" height="46" rx="8" fill="#ECEAE3" stroke="#E2DFD7" stroke-width="1"/>
       <text x="18" y="95" fill="#141413" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700">PASS</text>
-      <text x="76" y="95" fill="#33322F" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18">9/9 unit tests  |  62 a11y lints  |  0 warnings</text>
+      <text x="76" y="95" fill="#33322F" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18">27/27 unit tests  |  83 a11y lints  |  0 warnings</text>
     </g>
   </g>
 </svg>

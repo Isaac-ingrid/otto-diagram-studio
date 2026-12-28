@@ -6,11 +6,11 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/en/hero-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/readme/en/hero-light.svg">
-    <img src="./assets/readme/en/hero-light.svg" width="100%" alt="otto-diagram-studio hero showing 52 static-first SVG diagram types, 16x8 calibrated WCAG contrast skins, 12 spring motion cards, 68 visual UI previews, and a studio specimen panel reporting 1,024 contrast pairs at 4.65:1 or higher and 9/9 passing unit tests">
+    <img src="./assets/readme/en/hero-light.svg" width="100%" alt="otto-diagram-studio hero showing 68 static-first SVG diagram types, 16x8 calibrated WCAG contrast skins, 12 spring motion cards, 68 visual UI previews, and a studio specimen panel reporting 5,488 checks with a minimum of approximately 4.63551:1 and 27/27 passing unit tests">
   </picture>
 </p>
 
-**`otto-diagram-studio` is a host-neutral Agent Skill and offline visual workbench for 52 static-first SVG diagram types, 16×8 WCAG-calibrated skins, 12 spring-physics interactive diagram cards, and 68 theme-reactive DaisyUI v5 component previews.** Every color pair, SVG accessibility attribute, and studio build block is checked locally with zero-dependency Python 3.10+ standard-library scripts.
+**`otto-diagram-studio` is a host-neutral Agent Skill and offline visual workbench for 68 static-first SVG diagram types, 16×8 WCAG-calibrated skins, 12 spring-physics interactive diagram cards, and 68 theme-reactive DaisyUI v5 component previews.** Token contrast, SVG naming and geometry, common external resources, and studio build blocks are checked locally with zero-dependency Python 3.10+ standard-library scripts.
 
 <p align="center">
   <a href="#quick-start">Quick Start</a> |
@@ -52,11 +52,13 @@ git clone https://github.com/Isaac-ingrid/otto-diagram-studio.git
 python -m unittest discover -s tests -v
 ```
 
-*Done when:* all 9 tests pass (`Ran 9 tests ... OK`), verifying the 1,024-pair WCAG contrast matrix (`min 4.65:1`), all 62 shipped diagram examples for SVG accessibility and safety, all 68 DaisyUI SVG previews, `references/diagram-catalog.md` parity, and `assets/index.html` synchronization.
+*Done when:* all 27 tests pass (`Ran 27 tests ... OK`), verifying the 5,488 contrast checks (minimum ≈ `4.63551:1`), all 5 offline templates and 78 examples for SVG accessibility and safety, all 68 DaisyUI SVG previews, `references/diagram-catalog.md` parity, and `assets/index.html` synchronization.
 
 ### 3. Open the Offline Workbench or Try a Prompt
 
-Open [`assets/index.html`](./assets/index.html) directly in a browser to browse the 52-type Swiss-grid gallery, 12 interactive motion scenes, and 68 live-themed component cards. Or prompt your agent directly:
+Open [`assets/index.html`](./assets/index.html) directly in a browser to browse the 68-type Swiss-grid gallery, 12 interactive motion scenes, and 68 live-themed component cards. Browse the [selection guide](./references/diagram-catalog.md) or open a standalone example, such as [RAG with tool calls](./assets/examples/example-rag-agent.html), [trace waterfall](./assets/examples/example-trace-waterfall.html), [bowtie risk](./assets/examples/example-bowtie-risk.html), [conversion funnel](./assets/examples/example-funnel.html) or [ADR comparison](./assets/examples/example-comparison-matrix.html).
+
+Try these prompts with your agent.
 
 ```text
 Use otto-diagram-studio to draw a static-first SVG architecture diagram for Reader -> Edge CDN -> API Gateway -> Auth / Billing using a light single-focal palette, and run lint_diagram.py before delivery.
@@ -76,8 +78,8 @@ Diagram generation often breaks down in three predictable ways: crowded boxes wi
 
 `otto-diagram-studio` keeps static-first diagrams and interactive web showcases cleanly separated while backing both with deterministic local checks:
 
-- **Single-focal 52-type catalog:** 5 starter templates (`assets/templates/`) and 62 live examples (`assets/examples/`: all 52 core visual types + 10 animated interactive diagrams) organized in a clean subfolder layout.
-- **Mathematically verified 16×8 color system:** 8 dark skins + 8 light skins paired with 8 categorical palettes (`1,024` swatch pairs + `80` skin role checks, calibrated to `>= 4.65:1` via `scripts/verify_contrast.py`).
+- **Single-focal 68-type catalog:** 5 starter templates (`assets/templates/`) and 78 live examples (`assets/examples/`: all 68 core visual types + 10 animated interactive diagrams) organized in a clean subfolder layout.
+- **Mathematically verified 16×8 color system:** 8 dark skins + 8 light skins paired with 8 categorical palettes (`1,024` swatches across five uses plus `368` role checks, verified against a 4.5:1 threshold via `scripts/verify_contrast.py`).
 - **Zero-dependency interactive motion & 68 UI previews:** CSS `linear()` spring physics for 12 card idioms (including 3D trapezoid vertical swipe, FLIP reordering, `morphClip` expansion, and WAAPI data drawing) alongside 68 bespoke inline SVG previews mapped to DaisyUI v5's 7 official categories.
 
 ## Four-Mode Workflow
@@ -86,22 +88,32 @@ Diagram generation often breaks down in three predictable ways: crowded boxes wi
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/en/workflow-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/readme/en/workflow-light.svg">
-    <img src="./assets/readme/en/workflow-light.svg" width="100%" alt="Four-mode workflow diagram showing Step 1 pick one of 52 diagram types via diagram-catalog.md, Step 2 calibrate 16x8 WCAG skins via verify_contrast.py, Step 3 compose 12 spring cards and 68 UI previews via build_studio.py, and Step 4 enforce SVG accessibility and safety gates via lint_diagram.py">
+    <img src="./assets/readme/en/workflow-light.svg" width="100%" alt="Four-mode workflow diagram showing Step 1 pick one of 68 diagram types via diagram-catalog.md, Step 2 calibrate 16x8 WCAG skins via verify_contrast.py, Step 3 compose 12 spring cards and 68 UI previews via build_studio.py, and Step 4 enforce SVG accessibility and safety gates via lint_diagram.py">
   </picture>
 </p>
 
 | Mode | When to use | Local script gate |
 | --- | --- | --- |
-| **Static Diagrams** | Architecture, sequence, state, ER, Sankey, Gantt, heatmap, exploded, or Git graphs (52 types) | `python scripts/lint_diagram.py <file>` |
+| **Static Diagrams** | Architecture, RAG, network topology, traces, risk, distributions and ADRs (68 types) | `python scripts/lint_diagram.py <file> --offline` |
 | **Color & Profiles** | Theme/palette pairing, custom hex checks, or `~/.diagram-design/profiles/<slug>.md` export | `python scripts/verify_contrast.py --matrix` |
 | **Motion Cards & 68 UI** | Interactive spring card showcases, FLOW connectors, and DaisyUI v5 component lookup | `python scripts/build_studio.py --check` |
 | **Export & Audit** | Accessible SVG validation, offline font checks (`--offline`), and regression testing | `python -m unittest discover -s tests -v` |
+
+The four scripts accept `--json`. To check all standalone files, test a translucent foreground, or print a validated two-column Profile to standard output, run the following from the repository root.
+
+```bash
+python scripts/lint_diagram.py --all-templates --all-examples --offline
+python scripts/verify_contrast.py --pair "rgba(0,0,0,0.7)" "#ffffff"
+python scripts/verify_contrast.py --export-profile mocha catppuccin --series 3
+```
+
+Use `--date YYYY-MM-DD` to reproduce an export. Check a saved file with `python scripts/verify_contrast.py --profile profile.md --strict-profile`. See [Profile roles and defaults](references/color-and-profiles.md).
 
 ## Studio Workbench
 
 Opening [`assets/index.html`](./assets/index.html) provides three self-contained tabs with zero runtime dependencies:
 
-1. **52-Type Gallery (`assets/examples/`):** A borderless multi-column Swiss-grid index showing all 62 canonical examples on one desktop screen with scope pills (`All 62` / `52 Core` / `10 Animated`), instant search, keyboard navigation, and a light/dark preview frame switch.
+1. **68-Type Gallery (`assets/examples/`):** A borderless multi-column Swiss-grid index showing all 78 canonical examples on one desktop screen with scope pills (`All 78` / `68 Core` / `10 Animated`), search by name, number or slug, keyboard navigation, and a light/dark preview frame switch.
 2. **12-Scene Motion Workshop:** Swipe deck, 3D trapezoid vertical swipe, FLIP accordion, specular flip card, arc fan, sticky stack, 3D ring carousel, `morphClip` expand, radial polarity ripple, 3D fold reveal, bottom sheet/popover, and WAAPI data draw + stacked toasts—paired with clickable `S1–S8` focal swatches, `FLOW` line/direction toggles, smooth-brake marquee, and magnetic dock.
 3. **Color System & 68 Visual Components:** Live 16×8 skin/palette switcher, 6 curated pairings, one-click Client Profile `.md` copy/download, and 68 theme-reactive SVG component cards with search, category filters, and a 2× code-inspector modal.
 
@@ -113,8 +125,8 @@ Opening [`assets/index.html`](./assets/index.html) provides three self-contained
 
 ## Boundaries, Privacy, and Security
 
-- **Out of scope:** Full multi-page web application architecture or form/routing overhauls (use a dedicated Web UI skill), prose-only copyediting, or automated remote repository publishing.
-- **Data & Network Boundary:** All Python scripts run 100% offline with zero telemetry and never upload local files. Default HTML templates and `assets/index.html` include a public Google Fonts stylesheet link for editorial faces and fall back cleanly to system fonts offline; pass `--offline` to `scripts/lint_diagram.py` to enforce zero external URLs in standalone outputs.
+- **Out of scope:** Full multi-page web application architecture or form/routing overhauls (use a dedicated Web UI skill), prose-only copyediting, full slide decks, UI prompt writing, or automated remote repository publishing.
+- **Data & Network Boundary:** All Python scripts run 100% offline with zero telemetry and never upload local files. The workbench, templates and examples use local font stacks by default. `lint_diagram.py --offline` detects common HTTP(S) and protocol-relative URLs in HTML, SVG and embedded CSS. Review warnings, dynamic requests, print layout and no-JavaScript visibility in a browser.
 - **Write Safety:** Agents only read explicitly targeted diagram or profile files and ask for confirmation before overwriting existing deliverables or writing to home-directory profile paths.
 
 ## Repository Layout
@@ -131,13 +143,13 @@ otto-diagram-studio/
 │   ├── icons.html                # Embedded SVG icon sheet
 │   ├── readme/                   # Dual-theme EN & ZH SVG visuals
 │   ├── templates/                # 5 starter templates (light, dark, full, motion, terminal)
-│   └── examples/                 # 62 live examples (52 core visual types + 10 animated)
+│   └── examples/                 # 78 live examples (68 core visual types + 10 animated)
 ├── references/                   # On-demand guides linked from SKILL.md
 ├── scripts/                      # verify_contrast.py, lint_diagram.py, daisy68_catalog.py, build_studio.py
-├── tests/                        # unittest regression suite (9 tests)
+├── tests/                        # unittest regression suite (27 tests)
 └── evals/                        # Task evaluation cases
 ```
 
 ## License and Attribution
 
-Released under the **MIT License** ([`LICENSE`](./LICENSE)). The 52 diagram type templates/examples, zero-dependency spring motion idioms, and 68-component taxonomy adapt and acknowledge MIT-licensed upstream work from `diagram-design`, `oil-ui`, and `daisyUI`; see [`THIRD_PARTY_LICENSES.txt`](./THIRD_PARTY_LICENSES.txt).
+Released under the **MIT License** ([`LICENSE`](./LICENSE)). The original diagram templates and examples, zero-dependency spring motion idioms, and 68-component taxonomy adapt and acknowledge MIT-licensed upstream work from `diagram-design`, `oil-ui`, and `daisyUI`; see [`THIRD_PARTY_LICENSES.txt`](./THIRD_PARTY_LICENSES.txt).
